@@ -101,6 +101,10 @@ try {
   await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean(window.__fouramiOfflineMode?.queueMathAttempt), { timeout: 15000 });
   await page.waitForSelector('#fouramiUnifiedStudentLogin', { state: 'attached', timeout: 15000 });
+  await page.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return Boolean(registration?.active && registration.active.state === 'activated');
+  }, null, { timeout: 15000 });
   const swReady = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     return Boolean(registration.active && registration.active.state === 'activated');
