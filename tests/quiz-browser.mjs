@@ -308,8 +308,11 @@ assert.equal(lessonUi.reportNav, true, 'بخش کارنامه باید در نو
 
 const mathNavigation = await page.evaluate(() => {
   const api = window.__quizTestApi;
+  document.getElementById('student')?.classList.remove('hidden');
   api.showStudentAppView('home');
   document.querySelector('#studentSubjectPicker [data-student-subject="math"]')?.click();
+  const practiceNavVisible = !document.querySelector('#studentAppNav [data-app-view="practice"]')?.classList.contains('hidden');
+  const examNavVisible = !document.querySelector('#studentAppNav [data-app-view="exam"]')?.classList.contains('hidden');
   const mathMenuVisible = !document.getElementById('mathHomeMenu')?.classList.contains('hidden');
   const allBooksMapHidden = document.getElementById('studentDashboard')?.classList.contains('hidden') === true;
   document.querySelector('#mathHomeMenu [data-student-view="book"]')?.click();
@@ -330,7 +333,11 @@ const mathNavigation = await page.evaluate(() => {
   const backReturnsToChapters = document.getElementById('mathChapterLessonView')?.classList.contains('hidden') === true
     && !document.getElementById('bookView')?.classList.contains('hidden')
     && !document.getElementById('booktab-chapters')?.classList.contains('active') === false;
-  return {mathMenuVisible,allBooksMapHidden,bookVisible,chapterTabActive,chapterDisabled,lessonViewVisible,bookHidden,lessonTitle,lessonContentPresent,sharedBackLabel,sharedBackVisible,duplicateBackButtonsAbsent,backReturnsToChapters};
+  document.querySelector('#studentAppNav [data-app-view="practice"]')?.click();
+  const practiceRouteActive = !document.getElementById('bookView')?.classList.contains('hidden') && document.getElementById('booktab-practice')?.classList.contains('active') === true;
+  document.querySelector('#studentAppNav [data-app-view="exam"]')?.click();
+  const examRouteActive = !document.getElementById('bookView')?.classList.contains('hidden') && document.getElementById('booktab-exam')?.classList.contains('active') === true;
+  return {mathMenuVisible,allBooksMapHidden,bookVisible,chapterTabActive,chapterDisabled,lessonViewVisible,bookHidden,lessonTitle,lessonContentPresent,sharedBackLabel,sharedBackVisible,duplicateBackButtonsAbsent,backReturnsToChapters,practiceNavVisible,examNavVisible,practiceRouteActive,examRouteActive};
 });
 assert.equal(mathNavigation.mathMenuVisible, true, 'انتخاب کتاب ریاضی باید منوی اختصاصی ریاضی را باز کند');
 assert.equal(mathNavigation.allBooksMapHidden, true, 'نقشهٔ تمام کتاب‌ها نباید زیر منوی ریاضی نمایش داده شود');
@@ -345,6 +352,10 @@ assert.equal(mathNavigation.sharedBackLabel, '⬅️بازگشت به صفحه �
 assert.equal(mathNavigation.sharedBackVisible, true, 'دکمهٔ مشترک بازگشت در مرحلهٔ آموزش نمایش داده نشد');
 assert.equal(mathNavigation.duplicateBackButtonsAbsent, true, 'یکی از دکمه‌های برگشت تکراری هنوز داخل صفحه وجود دارد');
 assert.equal(mathNavigation.backReturnsToChapters, true, 'دکمهٔ بازگشت باید فهرست فصل‌ها را برگرداند');
+assert.equal(mathNavigation.practiceNavVisible, true, 'پس از انتخاب ریاضی، دکمهٔ تمرین باید در نوار پیمایش نمایش داده شود');
+assert.equal(mathNavigation.examNavVisible, true, 'پس از انتخاب ریاضی، دکمهٔ آزمون باید در نوار پیمایش نمایش داده شود');
+assert.equal(mathNavigation.practiceRouteActive, true, 'دکمهٔ تمرین باید بخش تمرین ریاضی را باز کند');
+assert.equal(mathNavigation.examRouteActive, true, 'دکمهٔ آزمون باید بخش آزمون ریاضی را باز کند');
 
 const subjectLessonUi = await page.evaluate(async () => {
   const api = window.__quizTestApi;

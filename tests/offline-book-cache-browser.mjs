@@ -105,6 +105,7 @@ try {
     const registration = await navigator.serviceWorker.getRegistration();
     return Boolean(registration?.active && registration.active.state === 'activated');
   }, null, { timeout: 15000 });
+  await page.waitForFunction(() => ['studentNameInput', 'studentPasswordInput', 'studentLoginConfirm'].every(id => document.getElementById(id)), null, { timeout: 15000 });
   assert.ok((await page.evaluate(() => caches.keys())).includes(appShellCacheName[1]), 'The current app-shell cache should be installed');
 
   // Check 1: one shared username/password form handles online and prepared offline sign-ins.

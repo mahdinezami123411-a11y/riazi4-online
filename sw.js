@@ -1,4 +1,4 @@
-const CACHE_NAME = 'riazi4-pwa-shell-v123';
+const CACHE_NAME = 'riazi4-pwa-shell-v124';
 const ASSET_CACHE_NAME = 'riazi4-pwa-assets-v1';
 const MAX_ASSET_CACHE_ENTRIES = 120;
 const MAX_ASSET_CACHE_BYTES = 50 * 1024 * 1024;

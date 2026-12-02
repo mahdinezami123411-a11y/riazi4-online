@@ -221,8 +221,8 @@ input,select,textarea{border-color:#c5d7fa;border-radius:13px;background:#fbfdff
 }
 
 /* نوار پیمایش اپلیکیشنی دانش‌آموز و نمایش مستقل پروفایل */
-.student-app-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:sticky;bottom:7px;z-index:40;margin:8px 0 13px;padding:7px;background:rgba(255,255,255,.96);border:1px solid #d3e4f8;border-radius:18px;box-shadow:0 7px 26px #163d6b20;backdrop-filter:blur(10px)}
-.student-app-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:52px;padding:5px 2px;margin:0;border-radius:12px;background:transparent;color:#355574;box-shadow:none;font-size:19px}
+.student-app-nav{display:flex;gap:5px;position:sticky;bottom:7px;z-index:40;margin:8px 0 13px;padding:7px;background:rgba(255,255,255,.96);border:1px solid #d3e4f8;border-radius:18px;box-shadow:0 7px 26px #163d6b20;backdrop-filter:blur(10px)}
+.student-app-nav button{display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:52px;padding:5px 2px;margin:0;border-radius:12px;background:transparent;color:#355574;box-shadow:none;font-size:19px}
 .student-app-nav button small{font-size:10px;font-weight:700;white-space:nowrap;color:inherit}
 .student-app-nav button.active{background:linear-gradient(135deg,#1456b8,#23a9c9);color:white;box-shadow:0 3px 9px #1760b32b}
 .student-screen{min-width:0}.student-screen.hidden{display:none!important}
@@ -2646,13 +2646,12 @@ html[data-theme="dark"]{color-scheme:dark}
   <p class="muted">اگر حساب نداری، از معلم بخواه برایت حساب بسازد.</p>
 </section>
 <section id="student" class="hidden">
-<div class="card student-identity-card"><div class="row"><h2>🎒 محیط دانش‌آموز</h2><button class="outline" id="studentBack">خروج</button></div><p class="muted">از نوار پایین برای انتخاب کتاب، یادگیری، تمرین، کارنامه یا پروفایل استفاده کن.</p></div>
+<div class="card student-identity-card"><div class="row"><h2>🎒 محیط دانش‌آموز</h2><button class="outline" id="studentBack">خروج</button></div><p class="muted">از نوار پایین برای انتخاب کتاب، یادآوری، تمرین، آزمون، فعالیت‌های کلاسی، کارنامه یا پروفایل استفاده کن.</p></div>
 <nav id="studentAppNav" class="student-app-nav" aria-label="بخش‌های برنامه">
 <button type="button" data-app-view="home" class="active"><span>📚</span><small>انتخاب کتاب</small></button>
 <button type="button" data-app-view="reminders"><span>🧠</span><small>یادآوری</small></button>
-
-
-
+<button type="button" data-app-view="practice" class="hidden"><span>✏️</span><small>تمرین</small></button>
+<button type="button" data-app-view="exam" class="hidden"><span>📝</span><small>آزمون</small></button>
 <button type="button" data-app-view="assignments"><span>📋</span><small>فعالیت‌ها</small></button>
 <button type="button" data-app-view="report"><span>📈</span><small>کارنامه</small></button>
 <button type="button" data-app-view="profile"><span>👤</span><small>پروفایل</small></button>
@@ -6341,7 +6340,7 @@ loadExpandedPersianVocabulary();
   let selectedOtherLesson = null;
   function otherProgressKey(){return 'yare-other-subject-progress-v1-'+String(cloudSession?.user?.id||activeUsername||'guest')}
   function readOtherProgress(){
-    if(fouramiOfflineData?.studentId===cloudSession?.user?.id)return window.fouramiClone(fouramiOfflineData.otherProgress||{});
+    if(fouramiOfflineData&&fouramiOfflineData.studentId===cloudSession?.user?.id)return window.fouramiClone(fouramiOfflineData.otherProgress||{});
     try{return JSON.parse(localStorage.getItem(otherProgressKey())||'{}')}catch{return {}}
   }
   function writeOtherProgress(data){
@@ -9150,7 +9149,7 @@ if('serviceWorker' in navigator){
     try{
       yareSwRegistration=yareSwRegistration||await navigator.serviceWorker.getRegistration('./').catch(()=>null);
       if(!yareSwRegistration){
-        yareSwRegistration=await navigator.serviceWorker.register('./sw.js?v=20261202-v123',{updateViaCache:'none'});
+        yareSwRegistration=await navigator.serviceWorker.register('./sw.js?v=20261202-v124',{updateViaCache:'none'});
       }else{
         await yareSwRegistration.update();
       }
