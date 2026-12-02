@@ -82,8 +82,8 @@ jobs:
               cp assets/book-pages/"$subject"/page-*.webp assets/book-pages/"$subject"/page-map.json "$RUNNER_TEMP/quiz-site/assets/book-pages/$subject/"
             fi
           done
-          cp offline.js sw.js manifest.webmanifest "$RUNNER_TEMP/quiz-site/"
-          cp icons/app-icon-2.png "$RUNNER_TEMP/quiz-site/icons/"
+          cp offline.js sw.js ui-enhancements.js manifest.webmanifest "$RUNNER_TEMP/quiz-site/"
+          cp icons/app-icon-2.png icons/app-icon-192.png icons/app-icon-512.png "$RUNNER_TEMP/quiz-site/icons/"
       - name: Run browser checks
         run: |
           cd "$RUNNER_TEMP/quiz-site"
