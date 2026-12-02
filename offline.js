@@ -15,6 +15,8 @@
   let fouramiOfflineRecord=null;
   let fouramiOfflineSaveChain=Promise.resolve();
   let fouramiOfflineSyncInProgress=false;
+  let fouramiOfflineRetryTimer=null;
+  let fouramiOfflineRetryCount=0;
   let fouramiOfflineLoginInProgress=false;
   if(!Array.isArray(window.cloudBankRows))window.cloudBankRows=[];
   // Clone JSON-compatible app data without depending on a helper from index.html.
@@ -206,29 +208,54 @@
     updateStatus('پیشرفت این درس به‌صورت رمزگذاری‌شده ذخیره شد.');
     return {synced:false,queued:true};
   }
+  function scheduleOfflineRetry(){
+    if(fouramiOfflineRetryTimer!==null)return;
+    const ceiling=Math.min(5*60*1000,2000*(2**Math.min(fouramiOfflineRetryCount,8)));
+    fouramiOfflineRetryCount++;
+    const delay=Math.min(5*60*1000,Math.floor(ceiling*(0.75+Math.random()*0.5)));
+    fouramiOfflineRetryTimer=setTimeout(()=>{
+      fouramiOfflineRetryTimer=null;
+      void syncPending();
+    },delay);
+  }
+  function clearOfflineRetry(reset=false){
+    if(fouramiOfflineRetryTimer!==null){clearTimeout(fouramiOfflineRetryTimer);fouramiOfflineRetryTimer=null}
+    if(reset)fouramiOfflineRetryCount=0;
+  }
+  function hasValidPracticeReceipt(result,item){
+    if(!result||typeof result!=='object'||Array.isArray(result)||typeof result.correct!=='boolean')return false;
+    const receiptId=result.client_attempt_id??result.clientAttemptId;
+    return receiptId==null||String(receiptId)===String(item.clientAttemptId);
+  }
+  async function removePendingAndSave(queueName,predicate){
+    const previous=fouramiOfflineData[queueName];
+    fouramiOfflineData[queueName]=previous.filter(item=>!predicate(item));
+    captureCurrentSession();
+    try{await savePackage()}
+    catch(error){fouramiOfflineData[queueName]=previous;throw error}
+  }
   async function syncPending(){
     if(fouramiOfflineSyncInProgress||!navigator.onLine||!cloudSession?.access_token||cloudSession.profile?.role!=='student'||cloudSession.studentViewAsTeacher)return;
     if(!fouramiOfflineData||!fouramiOfflineKey||String(fouramiOfflineData.studentId)!==String(cloudSession.user?.id))return;
+    clearOfflineRetry();
     fouramiOfflineSyncInProgress=true;
     try{
       if(!Array.isArray(fouramiOfflineData.pendingAttempts))fouramiOfflineData.pendingAttempts=[];
       if(!Array.isArray(fouramiOfflineData.pendingSubjectProgress))fouramiOfflineData.pendingSubjectProgress=[];
       for(const item of [...fouramiOfflineData.pendingAttempts]){
         const result=await cloudFetch('/functions/v1/submit-practice-answer',{method:'POST',body:{question_id:item.questionId,submitted_answer:item.submittedAnswer,source:item.source,attempt_group:item.attemptGroup,client_attempt_id:item.clientAttemptId}});
+        if(!hasValidPracticeReceipt(result,item))throw new Error('پاسخ سرور رسید معتبر برای این تمرین نداشت؛ مورد در صف باقی ماند.');
         if(result&&typeof result.correct==='boolean'){
           if(item.source.startsWith('exam:')&&item.attemptGroup===currentCloudAttemptGroup&&result.correct)examScore++;
           awardProgress(Number(item.question?.chapter||result.chapter_id||0),result.correct,item.question||null);
         }
-        fouramiOfflineData.pendingAttempts=fouramiOfflineData.pendingAttempts.filter(saved=>saved.clientAttemptId!==item.clientAttemptId);
-        captureCurrentSession();
-        await savePackage();
+        await removePendingAndSave('pendingAttempts',saved=>saved.clientAttemptId===item.clientAttemptId);
         const stillPending=fouramiOfflineData.pendingAttempts.some(saved=>saved.attemptGroup===item.attemptGroup&&String(saved.source||'').startsWith('exam:'));
         if(item.source.startsWith('exam:')&&item.attemptGroup===currentCloudAttemptGroup&&!stillPending&&$('examResult')&&!$('examResult').classList.contains('hidden'))finishBookExam();
       }
       for(const item of [...fouramiOfflineData.pendingSubjectProgress]){
         await cloudFetch('/rest/v1/yare_subject_practice_progress?on_conflict=student_id,subject,lesson_id,activity_key',{method:'POST',body:item.payload,headers:{Prefer:'resolution=merge-duplicates,return=minimal'}});
-        fouramiOfflineData.pendingSubjectProgress=fouramiOfflineData.pendingSubjectProgress.filter(saved=>saved.queueId!==item.queueId);
-        await savePackage();
+        await removePendingAndSave('pendingSubjectProgress',saved=>saved.queueId===item.queueId);
       }
       if(fouramiOfflineData){
         captureCurrentSession();
@@ -237,9 +264,11 @@
         if(count===0)updateStatus('همگام‌سازی کامل شد؛ پاسخ‌های ذخیره‌شده به حساب همین دانش‌آموز ارسال شدند.');
         else updateStatus('بخشی از اطلاعات هنوز در انتظار همگام‌سازی است.');
       }
+      clearOfflineRetry(true);
     }catch(error){
       console.warn('Offline queue sync is waiting for a stable connection',error);
       updateStatus('همگام‌سازی کامل نشد؛ داده‌ها روی دستگاه باقی مانده‌اند و بعداً دوباره تلاش می‌شود.',true);
+      scheduleOfflineRetry();
     }finally{
       fouramiOfflineSyncInProgress=false;
     }
@@ -521,8 +550,8 @@
       }
       if(originalStudentBack)originalStudentBack.call(this);
     };
-    window.addEventListener('online',()=>{if(fouramiOfflineData&&cloudSession?.profile?.role==='student')void syncPending()});
-    window.addEventListener('focus',()=>{if(fouramiOfflineData&&cloudSession?.profile?.role==='student'&&navigator.onLine)void syncPending()});
+    window.addEventListener('online',()=>{if(fouramiOfflineData&&cloudSession?.profile?.role==='student'){clearOfflineRetry(true);void syncPending()}});
+    window.addEventListener('focus',()=>{if(fouramiOfflineRetryTimer===null&&fouramiOfflineData&&cloudSession?.profile?.role==='student'&&navigator.onLine)void syncPending()});
   }
   window.__fouramiOfflineMode={
     sync:syncPending,refreshProfile:refreshOfflineProfilePanel,savePackage,captureCurrentSession,

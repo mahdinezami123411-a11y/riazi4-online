@@ -15,9 +15,21 @@ const browser = await chromium.launch({ headless: true });
 const swSource = await readFile(join(process.env.GITHUB_WORKSPACE, 'sw.js'), 'utf8');
 const offlineSource = await readFile(join(process.env.GITHUB_WORKSPACE, 'offline.js'), 'utf8');
 const appSource = await readFile(join(process.env.GITHUB_WORKSPACE, 'index.html'), 'utf8');
+const appShellCacheName = swSource.match(/const CACHE_NAME = '(riazi4-pwa-shell-v\d+)'/);
+assert.ok(appShellCacheName, 'The current app-shell cache name should be declared in the Service Worker');
 assert.match(swSource, /const isTextbookAsset =([\s\S]*?)if \(isTextbookAsset\)[\s\S]*?fetch\(request, \{ cache: 'no-store' \}\)/);
 assert.match(swSource, /caches\.delete\('fourami-book-pages-v1'\)/);
+assert.match(swSource, /const REQUIRED_APP_SHELL = new Set\(APP_SHELL\.slice\(0, 5\)\)/, 'The required app-shell entries should remain aligned with APP_SHELL');
+assert.match(swSource, /Optional app-shell resource could not be cached/, 'Optional app-shell failures should not reject installation');
+assert.match(swSource, /MAX_ASSET_CACHE_ENTRIES = 120/);
+assert.match(swSource, /MAX_ASSET_CACHE_BYTES = 50 \* 1024 \* 1024/);
+assert.match(swSource, /Network-first keeps same-origin static files current when online/);
 assert.doesNotMatch(offlineSource, /preloadOfflineBookAssets|setupFouramiOfflineBookImageCache|fourami-book-pages-v1/);
+assert.match(offlineSource, /function scheduleOfflineRetry\(\)/, 'Transient queue failures should schedule a retry');
+assert.match(offlineSource, /2000\*\(2\*\*Math\.min\(fouramiOfflineRetryCount,8\)\)/, 'Retry delay should use capped exponential backoff');
+assert.match(offlineSource, /function hasValidPracticeReceipt\(result,item\)/);
+assert.match(offlineSource, /if\(!hasValidPracticeReceipt\(result,item\)\)throw/);
+assert.match(offlineSource, /Prefer:'resolution=merge-duplicates,return=minimal'/, 'Progress acknowledgements should retain the existing return=minimal contract');
 assert.equal((appSource.match(/window\.scrollTo\(\{top:0,behavior:'smooth'\}\)/g) || []).length, 1, 'Only the non-student fallback should scroll to the document top');
 assert.equal((appSource.match(/scrollIntoView/g) || []).length, 1, 'Student lessons and activities should scroll to the section bar, not their content');
 assert.ok((appSource.match(/yareScrollToSectionNav\(\)/g) || []).length >= 17, 'Student section navigation should use the nav-bar scroll helper');
@@ -79,11 +91,22 @@ async function getBookCacheEntries(page) {
 }
 
 try {
-  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const context = await browser.newContext({ serviceWorkers: 'allow' });
+  const localOrigin = new URL(BASE_URL).origin;
+  await context.route('**/*', route => {
+    if (new URL(route.request().url()).origin !== localOrigin) return route.abort();
+    return route.continue();
+  });
   const page = await context.newPage();
   await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean(window.__fouramiOfflineMode?.queueMathAttempt), { timeout: 15000 });
   await page.waitForSelector('#fouramiUnifiedStudentLogin', { state: 'attached', timeout: 15000 });
+  const swReady = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    return Boolean(registration.active && registration.active.state === 'activated');
+  });
+  assert.equal(swReady, true, 'A real Service Worker should install and activate on the local secure origin');
+  assert.ok((await page.evaluate(() => caches.keys())).includes(appShellCacheName[1]), 'The current app-shell cache should be installed');
 
   // Check 1: one shared username/password form handles online and prepared offline sign-ins.
   const loginText = await page.locator('#fouramiUnifiedStudentLogin').evaluate(element => element.textContent || '');

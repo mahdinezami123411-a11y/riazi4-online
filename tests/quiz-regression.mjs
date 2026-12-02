@@ -39,18 +39,55 @@ assert.doesNotMatch(html, /<option\s+value=["']multi["']>\s*انتخاب چند 
 assert.match(html, /isText=type==='input',isMatching=type==='matching',multi=false/, 'کنترل سؤال‌های قدیمی باید تک‌پاسخی نمایش داده شود');
 assert.match(html, /برای هر سؤال گزینه‌ای فقط یک شمارهٔ پاسخ صحیح وارد کن/, 'ذخیرهٔ سؤال باید دقیقاً یک گزینهٔ صحیح را اجباری کند');
 
+assert.doesNotMatch(html, /password\.textContent\s*=\s*student\.initial_password/, 'رمز اولیه نباید در فهرست معلم نمایش داده شود');
+assert.match(html, /function logoutCloudSession\(/, 'خروج باید مسیر ابطال نشست سمت سرور داشته باشد');
+assert.match(html, /\/auth\/v1\/logout/, 'خروج باید درخواست logout احراز هویت را ارسال کند');
+assert.match(html, /if\(!submitButton\|\|submitButton\.disabled\)return/, 'ارسال دوبارهٔ آزمون غیرریاضی باید متوقف شود');
+assert.match(html, /if\(q\.sourceAnswer\)return[\s\S]*?تحلیل اختصاصی/, 'برای پاسخ‌های منبعی نیز تحلیل باید نمایش داده شود');
+assert.match(html, /if\(r\.activity_type==='lesson-view'\)return false/, 'بازدید درس نباید در آمار پاسخ‌ها شمرده شود');
+assert.match(html, /آموزش و تمرین قرآن/, 'توضیح کارت قرآن باید از هدیه‌های آسمانی متمایز باشد');
+assert.match(html, /setAttribute\('aria-current','page'\)/, 'نمای فعال دانش‌آموز باید برای فناوری کمکی مشخص شود');
+assert.match(html, /heading\.focus\(\{preventScroll:true\}\)/, 'تغییر نمای دانش‌آموز باید فوکوس را به عنوان مقصد ببرد');
+assert.match(html, /<nav class="nav teacher-section-grid" id="teacherNav"/, 'ناوبری معلم باید landmark معنایی داشته باشد');
+assert.match(html, /th\.scope='col'/, 'ستون‌های جدول حساب باید برای صفحه‌خوان مشخص شوند');
+assert.match(html, /caption\.textContent='حساب‌های دانش‌آموزان این کلاس'/, 'جدول حساب‌ها باید caption داشته باشد');
+
 
 // Readiness guard: the service-worker cache and its registration query must move together.
 const serviceWorker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
 const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 const cacheVersion = serviceWorker.match(/const\s+CACHE_NAME\s*=\s*['"]riazi4-pwa-shell-v(\d+)['"]/);
-const registrationVersion = html.match(/sw\.js\?v=202610\d+-v(\d+)/);
+const registrationVersion = html.match(/sw\.js\?v=\d{8}-v(\d+)/);
 assert.ok(cacheVersion, 'نام نسخهٔ کش در sw.js پیدا نشد');
 assert.ok(/serviceWorker/.test(html) && /sw\.js/.test(html), 'ثبت یا نشانی سرویس‌ورکر در index.html پیدا نشد');
-if (registrationVersion) assert.equal(registrationVersion[1], cacheVersion[1], 'نسخهٔ ثبت سرویس‌ورکر و نام کش با هم هماهنگ نیستند');
+assert.ok(registrationVersion, 'نشانی ثبت Service Worker باید نسخهٔ تاریخ‌دار داشته باشد');
+assert.equal(registrationVersion[1], cacheVersion[1], 'نسخهٔ ثبت سرویس‌ورکر و نام کش با هم هماهنگ نیستند');
 assert.equal(manifest.lang, 'fa', 'زبان برنامه در manifest باید فارسی باشد');
 assert.equal(manifest.dir, 'rtl', 'جهت برنامه در manifest باید راست‌به‌چپ باشد');
 assert.ok(manifest.start_url && manifest.start_url.startsWith('./'), 'نشانی شروع PWA باید نسبی باشد');
+assert.ok(manifest.icons.some(icon => icon.sizes === '192x192' && icon.type === 'image/png'), 'آیکون PNG واقعی 192 باید در manifest باشد');
+assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.type === 'image/png'), 'آیکون PNG واقعی 512 باید در manifest باشد');
+assert.match(html, /id="themePreference"/, 'انتخاب تم روشن/تیره/دستگاه باید در صفحه باشد');
+assert.match(html, /id="startGuide"/, 'راهنمای شروع سه‌مرحله‌ای باید در صفحه باشد');
+assert.match(html, /id="readCurrentText"/, 'کنترل خواندن متن باید در محیط دانش‌آموز باشد');
+assert.match(html, /savedTheme==='dark'\|\|savedTheme==='light'/, 'تم ذخیره‌شده باید پیش از نمایش صفحه اعمال شود');
+assert.match(html, /id="teacherEvaluationClassMatrix"/, 'نمای شبکه‌ای ارزشیابی کل کلاس باید در پنل معلم باشد');
+assert.match(html, /function yareTeacherEvaluationRenderMatrix\(\)/, 'ماتریس باید از فهرست و ارزشیابی‌های واقعی کلاس ساخته شود');
+assert.match(html, /id="teacherEvaluationSchoolYearPicker"/, 'معلم باید بتواند سال‌های تحصیلی قبلی را باز کند');
+assert.match(html, /Array\.from\(\{length:11\}/, 'انتخاب‌گر معلم باید بایگانی ۱۱ سال اخیر را بسازد');
+assert.match(html, /id="studentEvaluationSchoolYear"/, 'کارنامه باید انتخاب سال تحصیلی برای مرور بایگانی داشته باشد');
+assert.match(html, /function yareStudentEvaluationPopulateArchive\(/, 'سال‌های آرشیو باید از داده‌های کارنامه ساخته شوند');
+assert.match(html, /function practiceHintText\(/, 'تمرین ریاضی باید سرنخ‌های مرحله‌ای داشته باشد');
+assert.match(html, /reviewPicked=reviewPool\.length>0&&Math\.random\(\)<0\.7/, 'تمرین باید به پرسش‌های دارای پاسخ نادرست اولویت مرور بدهد');
+assert.match(html, /cell\.style\.display='none'/, 'انتخاب سطح دشواری نباید برای دانش‌آموز نمایش داده شود');
+assert.match(html, /id="installAppButton" class="outline" type="button">/, 'راهنمای نصب باید حتی بدون رویداد نصب بومی قابل‌دسترسی باشد');
+assert.match(html, /ui-enhancements\.js\?v=20261202-ui-v1/, 'ماژول رابط باید با نسخه‌گذاری بارگیری شود');
+const icon192 = await readFile(new URL('../icons/app-icon-192.png', import.meta.url));
+const icon512 = await readFile(new URL('../icons/app-icon-512.png', import.meta.url));
+assert.equal(icon192.readUInt32BE(16), 192, 'عرض آیکون ۱۹۲ باید واقعاً ۱۹۲ پیکسل باشد');
+assert.equal(icon192.readUInt32BE(20), 192, 'ارتفاع آیکون ۱۹۲ باید واقعاً ۱۹۲ پیکسل باشد');
+assert.equal(icon512.readUInt32BE(16), 512, 'عرض آیکون ۵۱۲ باید واقعاً ۵۱۲ پیکسل باشد');
+assert.equal(icon512.readUInt32BE(20), 512, 'ارتفاع آیکون ۵۱۲ باید واقعاً ۵۱۲ پیکسل باشد');
 
 // Persian textbook QR audio links must remain attached to the reading/lesson page.
 const persianAudioMap = html.match(/const\s+persianAudioResourcesByLesson\s*=\s*\{([\s\S]*?)\n\s*\};/);
@@ -67,7 +104,8 @@ assert.ok(shellMatch, 'فهرست APP_SHELL در سرویس‌ورکر پیدا 
 const shellPaths = [...shellMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
 assert.ok(shellPaths.length > 0, 'فهرست APP_SHELL خالی است');
 for (const path of shellPaths) {
-  const relative = path === './' ? '../index.html' : '../' + path.replace(/^\.\//, '');
+  const cleanPath = path.split('?')[0];
+  const relative = cleanPath === './' ? '../index.html' : '../' + cleanPath.replace(/^\.\//, '');
   try {
     await access(new URL(relative, import.meta.url));
   } catch {

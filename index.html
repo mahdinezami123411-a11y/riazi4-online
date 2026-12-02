@@ -1,10 +1,20 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F6F4FF"><meta name="theme-color" content="#100e1b" media="(prefers-color-scheme: dark)">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1556D8">
+<script>
+(() => {
+  try {
+    const savedTheme=localStorage.getItem('fourami-theme-preference-v1');
+    const initialTheme=savedTheme==='dark'||savedTheme==='light'?savedTheme:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.dataset.theme=initialTheme;
+    document.documentElement.style.colorScheme=initialTheme;
+  } catch {}
+})();
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" href="./icons/app-icon-2.png">
-<link rel="apple-touch-icon" href="./icons/app-icon-2.png">
+<link rel="icon" type="image/png" href="./icons/app-icon-192.png">
+<link rel="apple-touch-icon" href="./icons/app-icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2048,8 +2058,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
   box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 17%,transparent)!important;
 }
 
-@media(prefers-color-scheme:dark){
-  :root{
+
+/* User-selectable dark palette; ui-enhancements.js resolves system preference. */
+html[data-theme="dark"]{
     color-scheme:dark;
     --bg:#100E1B;
     --card:#1B1830;
@@ -2072,146 +2083,243 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
     --green:#53D7A4;--red:#FFB47F;--gold:var(--star);--purple:var(--primary);--cyan:#50D0DD;
     --orange:#FFB47F;--retry-text:#FFD9BE;
   }
-  html,body{background-color:var(--bg)!important;color:var(--text)!important}
-  body{
+html[data-theme="dark"],
+html[data-theme="dark"] body{background-color:var(--bg)!important;color:var(--text)!important}
+html[data-theme="dark"] body{
     background-image:
       radial-gradient(circle at 9% 13%,rgba(255,176,32,.1) 0 1.5px,transparent 2px),
       radial-gradient(circle at 83% 24%,rgba(139,125,255,.13) 0 1.5px,transparent 2px),
       radial-gradient(circle at 68% 82%,rgba(80,208,221,.1) 0 1.5px,transparent 2px)!important;
   }
-  .hero{
+html[data-theme="dark"] .hero{
     background:color-mix(in srgb,var(--primary) 9%,var(--card))!important;
     background-image:
       radial-gradient(circle at 11% 24%,rgba(255,176,32,.1) 0 2px,transparent 2.5px),
       radial-gradient(circle at 88% 17%,rgba(139,125,255,.12) 0 2px,transparent 2.5px)!important;
   }
-  .hero h1,.hero p,.hero .muted,.hero-statusline,.hero-mini-badge,
-  .card h2,.card h3,.card h4,.chapter-card b,.chapter-card button strong,.mode b,
-  .lesson-note h4,.lesson-sub>b,.chapter-intro h4,.chapter-goals h4{color:var(--text)!important}
-  .logo{background:color-mix(in srgb,var(--primary) 20%,var(--card))!important;color:var(--text)!important}
-  .card,.login-page,.item,.metric,.mode,.chapter-manager,.teacher-chapter-row,.teacher-bank-manager,
-  .teacher-legacy-maker,.teacher-question-row,.question-editor,.student-account-form,.student-accounts-list,
-  .accessrow,.option,.practice-option,.exam-option,.profile-card,.progress-dashboard,.progress-chapter,
-  .video-manager,.chapter-video,.teacher-student-card,.teacher-student-detail,.teacher-student-detail .detail-row,
-  .unified-subject-card,.book-planet-section,.teacher-topic-analytics,.teacher-report-metric,
-  .printable-exam-builder,.explore-tool,.science-lab,.math-question-visual,.lesson-note,.lesson-sub,
-  .chapter-intro,.chapter-goals,.concept-box,.lesson-example,.lesson-mistake,.lesson-check,.teacher-preview-entry{
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .hero .muted,
+html[data-theme="dark"] .hero-statusline,
+html[data-theme="dark"] .hero-mini-badge,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .card h4,
+html[data-theme="dark"] .chapter-card b,
+html[data-theme="dark"] .chapter-card button strong,
+html[data-theme="dark"] .mode b,
+html[data-theme="dark"] .lesson-note h4,
+html[data-theme="dark"] .lesson-sub>b,
+html[data-theme="dark"] .chapter-intro h4,
+html[data-theme="dark"] .chapter-goals h4{color:var(--text)!important}
+html[data-theme="dark"] .logo{background:color-mix(in srgb,var(--primary) 20%,var(--card))!important;color:var(--text)!important}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .login-page,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .mode,
+html[data-theme="dark"] .chapter-manager,
+html[data-theme="dark"] .teacher-chapter-row,
+html[data-theme="dark"] .teacher-bank-manager,
+html[data-theme="dark"] .teacher-legacy-maker,
+html[data-theme="dark"] .teacher-question-row,
+html[data-theme="dark"] .question-editor,
+html[data-theme="dark"] .student-account-form,
+html[data-theme="dark"] .student-accounts-list,
+html[data-theme="dark"] .accessrow,
+html[data-theme="dark"] .option,
+html[data-theme="dark"] .practice-option,
+html[data-theme="dark"] .exam-option,
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .progress-dashboard,
+html[data-theme="dark"] .progress-chapter,
+html[data-theme="dark"] .video-manager,
+html[data-theme="dark"] .chapter-video,
+html[data-theme="dark"] .teacher-student-card,
+html[data-theme="dark"] .teacher-student-detail,
+html[data-theme="dark"] .teacher-student-detail .detail-row,
+html[data-theme="dark"] .unified-subject-card,
+html[data-theme="dark"] .book-planet-section,
+html[data-theme="dark"] .teacher-topic-analytics,
+html[data-theme="dark"] .teacher-report-metric,
+html[data-theme="dark"] .printable-exam-builder,
+html[data-theme="dark"] .explore-tool,
+html[data-theme="dark"] .science-lab,
+html[data-theme="dark"] .math-question-visual,
+html[data-theme="dark"] .lesson-note,
+html[data-theme="dark"] .lesson-sub,
+html[data-theme="dark"] .chapter-intro,
+html[data-theme="dark"] .chapter-goals,
+html[data-theme="dark"] .concept-box,
+html[data-theme="dark"] .lesson-example,
+html[data-theme="dark"] .lesson-mistake,
+html[data-theme="dark"] .lesson-check,
+html[data-theme="dark"] .teacher-preview-entry{
     background:var(--card)!important;background-image:none!important;color:var(--text)!important;
     border-color:var(--line)!important;box-shadow:none!important;
   }
-  .subject{
+html[data-theme="dark"] .subject{
     background:color-mix(in srgb,var(--book-accent,var(--primary)) 17%,var(--card))!important;
     color:var(--text)!important;
     border-color:color-mix(in srgb,var(--book-accent,var(--primary)) 45%,var(--line))!important;
   }
-  .subject.active{
+html[data-theme="dark"] .subject.active{
     background:color-mix(in srgb,var(--book-accent,var(--primary)) 23%,var(--card))!important;
     border-color:var(--book-accent,var(--primary))!important;
   }
-  .subjectIcon{
+html[data-theme="dark"] .subjectIcon{
     background:color-mix(in srgb,var(--book-accent,var(--primary)) 20%,var(--card))!important;
     color:var(--text)!important;border-color:color-mix(in srgb,var(--book-accent,var(--primary)) 48%,var(--line))!important;
   }
-  button{color:#100E1B!important}
-  #studentEnter{color:#100E1B!important}
-  button.outline,.outline,.nav button,.book-tabs button,#teacherNav button,.student-app-nav button,
-  .chapter-card button,.mode,.subject,.practice-option,.exam-option,.option,.accessrow{
+html[data-theme="dark"] button{color:#100E1B!important}
+html[data-theme="dark"] #studentEnter{color:#100E1B!important}
+html[data-theme="dark"] button.outline,
+html[data-theme="dark"] .outline,
+html[data-theme="dark"] .nav button,
+html[data-theme="dark"] .book-tabs button,
+html[data-theme="dark"] #teacherNav button,
+html[data-theme="dark"] .student-app-nav button,
+html[data-theme="dark"] .chapter-card button,
+html[data-theme="dark"] .mode,
+html[data-theme="dark"] .subject,
+html[data-theme="dark"] .practice-option,
+html[data-theme="dark"] .exam-option,
+html[data-theme="dark"] .option,
+html[data-theme="dark"] .accessrow{
     color:var(--text)!important;
   }
-  .outline,button.outline,.nav button,.book-tabs button,#teacherNav button{
+html[data-theme="dark"] .outline,
+html[data-theme="dark"] button.outline,
+html[data-theme="dark"] .nav button,
+html[data-theme="dark"] .book-tabs button,
+html[data-theme="dark"] #teacherNav button{
     background:color-mix(in srgb,var(--primary) 12%,var(--card))!important;
     border-color:var(--line)!important;color:var(--text)!important;
   }
-  .nav button.active,.book-tabs button.active,#teacherNav button.active{
+html[data-theme="dark"] .nav button.active,
+html[data-theme="dark"] .book-tabs button.active,
+html[data-theme="dark"] #teacherNav button.active{
     background:var(--primary)!important;color:#100E1B!important;border-color:var(--primary)!important;
   }
-  .student-app-nav{background:var(--card)!important;border-color:var(--line)!important}
-  .student-app-nav button{background:transparent!important;color:var(--muted)!important}
-  .student-app-nav button.active,#studentAppNav button[data-app-view].active{
+html[data-theme="dark"] .student-app-nav{background:var(--card)!important;border-color:var(--line)!important}
+html[data-theme="dark"] .student-app-nav button{background:transparent!important;color:var(--muted)!important}
+html[data-theme="dark"] .student-app-nav button.active,
+html[data-theme="dark"] #studentAppNav button[data-app-view].active{
     background:color-mix(in srgb,var(--primary) 18%,var(--card))!important;
     color:var(--text)!important;border-color:var(--primary)!important;
   }
-  .pill{background:color-mix(in srgb,var(--primary) 14%,var(--card))!important;color:var(--text)!important;border-color:var(--line)!important}
-  .notice{background:color-mix(in srgb,var(--star) 11%,var(--card))!important;color:var(--text)!important;border-color:color-mix(in srgb,var(--star) 30%,var(--line))!important}
-  .metric{background:color-mix(in srgb,var(--primary) 10%,var(--card))!important}
-  .metric strong,.progress-summary b{color:var(--primary)!important}
-  .lesson-example{background:color-mix(in srgb,var(--ok) 15%,var(--card))!important}
-  .lesson-mistake{background:color-mix(in srgb,var(--retry) 15%,var(--card))!important}
-  .practice-option,.exam-option,.option,.accessrow{
+html[data-theme="dark"] .pill{background:color-mix(in srgb,var(--primary) 14%,var(--card))!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-theme="dark"] .notice{background:color-mix(in srgb,var(--star) 11%,var(--card))!important;color:var(--text)!important;border-color:color-mix(in srgb,var(--star) 30%,var(--line))!important}
+html[data-theme="dark"] .metric{background:color-mix(in srgb,var(--primary) 10%,var(--card))!important}
+html[data-theme="dark"] .metric strong,
+html[data-theme="dark"] .progress-summary b{color:var(--primary)!important}
+html[data-theme="dark"] .lesson-example{background:color-mix(in srgb,var(--ok) 15%,var(--card))!important}
+html[data-theme="dark"] .lesson-mistake{background:color-mix(in srgb,var(--retry) 15%,var(--card))!important}
+html[data-theme="dark"] .practice-option,
+html[data-theme="dark"] .exam-option,
+html[data-theme="dark"] .option,
+html[data-theme="dark"] .accessrow{
     background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important;
   }
-  .practice-option.selected,.exam-option.selected{
+html[data-theme="dark"] .practice-option.selected,
+html[data-theme="dark"] .exam-option.selected{
     background:color-mix(in srgb,var(--primary) 18%,var(--card))!important;border-color:var(--primary)!important;
   }
-  .profile-progress-track,.progress-track,.teacher-topic-row .progress-track{
+html[data-theme="dark"] .profile-progress-track,
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .teacher-topic-row .progress-track{
     background:#100E1B!important;border-color:var(--line)!important;
   }
-  .pg-feedback.correct,#persianGamesPanel .pg-feedback.correct,#persianGamesPanel #pgFeedback.correct{
+html[data-theme="dark"] .pg-feedback.correct,
+html[data-theme="dark"] #persianGamesPanel .pg-feedback.correct,
+html[data-theme="dark"] #persianGamesPanel #pgFeedback.correct{
     background:#173A30!important;color:#D8F8E9!important;border-color:#3B9B78!important;
   }
-  .pg-feedback.incorrect,#persianGamesPanel .pg-feedback.incorrect,#persianGamesPanel #pgFeedback.incorrect{
+html[data-theme="dark"] .pg-feedback.incorrect,
+html[data-theme="dark"] #persianGamesPanel .pg-feedback.incorrect,
+html[data-theme="dark"] #persianGamesPanel #pgFeedback.incorrect{
     background:#452A19!important;color:#FFE4CF!important;border-color:#B87545!important;
   }
-  .pg-feedback.info,#persianGamesPanel .pg-feedback.info{
+html[data-theme="dark"] .pg-feedback.info,
+html[data-theme="dark"] #persianGamesPanel .pg-feedback.info{
     background:color-mix(in srgb,var(--primary) 14%,var(--card))!important;color:var(--text)!important;border-color:var(--line)!important;
   }
-  .visual-feedback-head.is-correct{background:#173A30!important;border-color:#3B9B78!important}
-  .visual-feedback-head.is-correct strong:before{color:#8CE0B9}
-  .visual-feedback-head.is-correct .visual-feedback-status{background:#0B7A55!important;color:#fff!important}
-  .visual-feedback-head.needs-review{background:#452A19!important;border-color:#B87545!important}
-  .visual-feedback-head.needs-review strong:before{color:#FFD9BE}
-  .visual-feedback-head.needs-review .visual-feedback-status{background:#5C351E!important;color:#FFE4CF!important;border-color:#B87545!important}
-  .visual-answer-summary{background:#173A30!important;border-color:#3B9B78!important}
-  .visual-bottom-note{background:#352B1B!important;color:#FFE7BD!important}
-  #persianLanding,#persianGamesPanel{
+html[data-theme="dark"] .visual-feedback-head.is-correct{background:#173A30!important;border-color:#3B9B78!important}
+html[data-theme="dark"] .visual-feedback-head.is-correct strong:before{color:#8CE0B9}
+html[data-theme="dark"] .visual-feedback-head.is-correct .visual-feedback-status{background:#0B7A55!important;color:#fff!important}
+html[data-theme="dark"] .visual-feedback-head.needs-review{background:#452A19!important;border-color:#B87545!important}
+html[data-theme="dark"] .visual-feedback-head.needs-review strong:before{color:#FFD9BE}
+html[data-theme="dark"] .visual-feedback-head.needs-review .visual-feedback-status{background:#5C351E!important;color:#FFE4CF!important;border-color:#B87545!important}
+html[data-theme="dark"] .visual-answer-summary{background:#173A30!important;border-color:#3B9B78!important}
+html[data-theme="dark"] .visual-bottom-note{background:#352B1B!important;color:#FFE7BD!important}
+html[data-theme="dark"] #persianLanding,
+html[data-theme="dark"] #persianGamesPanel{
     background:var(--card)!important;background-image:none!important;color:var(--text)!important;
     border-color:var(--line)!important;box-shadow:none!important;
   }
-  #persianLanding :is(h1,h2,h3,h4,p,small,strong,label,.field,.muted),
-  #persianGamesPanel :is(h1,h2,h3,h4,p,small,strong,label,.field,.muted,.pg-prompt,.pg-source-note,
+html[data-theme="dark"] #persianLanding :is(h1,h2,h3,h4,p,small,strong,label,.field,.muted),
+html[data-theme="dark"] #persianGamesPanel :is(h1,h2,h3,h4,p,small,strong,label,.field,.muted,.pg-prompt,.pg-source-note,
   .pg-games-section-title,.pg-selected-lesson,.pg-lesson-prompt,.pg-game-select,.pg-game-card,
   .pg-game-stats span,.pg-context,.pg-word-slots,.pg-question-head strong,.pg-question-head span){
     color:var(--text)!important;
   }
-  #persianGamesPanel .pg-lesson-prompt,#persianGamesPanel .pg-game-card,#persianGamesPanel .pg-game-select,
-  #persianGamesPanel .pg-game-stats span,#persianGamesPanel .pg-context,#persianGamesPanel .pg-word-slots,
-  #persianGamesPanel .pg-question-head span{
+html[data-theme="dark"] #persianGamesPanel .pg-lesson-prompt,
+html[data-theme="dark"] #persianGamesPanel .pg-game-card,
+html[data-theme="dark"] #persianGamesPanel .pg-game-select,
+html[data-theme="dark"] #persianGamesPanel .pg-game-stats span,
+html[data-theme="dark"] #persianGamesPanel .pg-context,
+html[data-theme="dark"] #persianGamesPanel .pg-word-slots,
+html[data-theme="dark"] #persianGamesPanel .pg-question-head span{
     background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important;
   }
-  #persianGamesPanel .pg-mode-tabs button,#persianGamesPanel [data-pg-mode]{
+html[data-theme="dark"] #persianGamesPanel .pg-mode-tabs button,
+html[data-theme="dark"] #persianGamesPanel [data-pg-mode]{
     background:color-mix(in srgb,var(--primary) 12%,var(--card))!important;
     color:var(--text)!important;border-color:var(--line)!important;box-shadow:none!important;
   }
-  #persianGamesPanel .pg-mode-tabs button.active,#persianGamesPanel [data-pg-mode].active{
+html[data-theme="dark"] #persianGamesPanel .pg-mode-tabs button.active,
+html[data-theme="dark"] #persianGamesPanel [data-pg-mode].active{
     background:var(--primary)!important;color:#100E1B!important;border-color:var(--primary)!important;
   }
-  #persianGamesPanel #pgLessonSelect,#persianGamesPanel .pg-game-select select,
-  #persianGamesPanel .pg-answer-input,#persianGamesPanel #pgFixAnswer,
-  #persianGamesPanel #pgLessonSelect option,#persianGamesPanel .pg-game-select select option{
+html[data-theme="dark"] #persianGamesPanel #pgLessonSelect,
+html[data-theme="dark"] #persianGamesPanel .pg-game-select select,
+html[data-theme="dark"] #persianGamesPanel .pg-answer-input,
+html[data-theme="dark"] #persianGamesPanel #pgFixAnswer,
+html[data-theme="dark"] #persianGamesPanel #pgLessonSelect option,
+html[data-theme="dark"] #persianGamesPanel .pg-game-select select option{
     color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
     background:var(--card)!important;border-color:var(--line)!important;color-scheme:dark!important;
   }
-  #persianGamesPanel .pg-letter-tile,#persianGamesPanel .pg-cloze-option{
+html[data-theme="dark"] #persianGamesPanel .pg-letter-tile,
+html[data-theme="dark"] #persianGamesPanel .pg-cloze-option{
     background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important;
   }
-  #persianGamesPanel .pg-letter-tile.selected,#persianGamesPanel .pg-cloze-option.selected,
-  #persianGamesPanel .pg-cloze-option[aria-pressed="true"],#persianGamesPanel #pgClozeOptions button.selected{
+html[data-theme="dark"] #persianGamesPanel .pg-letter-tile.selected,
+html[data-theme="dark"] #persianGamesPanel .pg-cloze-option.selected,
+html[data-theme="dark"] #persianGamesPanel .pg-cloze-option[aria-pressed="true"],
+html[data-theme="dark"] #persianGamesPanel #pgClozeOptions button.selected{
     background:color-mix(in srgb,var(--primary) 18%,var(--card))!important;
     color:var(--text)!important;border-color:var(--primary)!important;
   }
-  .explore-choice,.science-lab-scenes,.science-lab-scene,.science-lab-result,.plant-sim-stage,.science-lab-cup{
+html[data-theme="dark"] .explore-choice,
+html[data-theme="dark"] .science-lab-scenes,
+html[data-theme="dark"] .science-lab-scene,
+html[data-theme="dark"] .science-lab-result,
+html[data-theme="dark"] .plant-sim-stage,
+html[data-theme="dark"] .science-lab-cup{
     background:color-mix(in srgb,var(--quran) 12%,var(--card))!important;
     color:var(--text)!important;border-color:var(--line)!important;
   }
-  .explore-choice.active,.science-lab-actions button.selected{
+html[data-theme="dark"] .explore-choice.active,
+html[data-theme="dark"] .science-lab-actions button.selected{
     background:color-mix(in srgb,var(--primary) 18%,var(--card))!important;color:var(--text)!important;border-color:var(--primary)!important;
   }
-  .math-question-visual :is(.mqv-stage,.mqv-seq-cell,.mqv-hour-block,.mqv-shape-card,.mqv-set-group,
+html[data-theme="dark"] .math-question-visual :is(.mqv-stage,.mqv-seq-cell,.mqv-hour-block,.mqv-shape-card,.mqv-set-group,
   .mqv-unit-step,.mqv-group-card,.mqv-op span,.mqv-frac-label,.mqv-place-table th,.mqv-place-table td,
   .mqv-decimal-table th,.mqv-decimal-table td){
     background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important;
   }
-}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     scroll-behavior:auto!important;animation-duration:.01ms!important;
@@ -2453,6 +2561,22 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
   #teacherNav.teacher-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   #teacherNav.teacher-section-grid .teacher-section-tile{min-height:136px;padding:14px}
 }
+.teacher-evaluation-matrix{margin-top:14px;padding:11px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--primary) 4%,var(--card))}
+.teacher-evaluation-matrix>summary{cursor:pointer;font-weight:800;color:var(--primary);padding:3px}
+.teacher-evaluation-matrix-scroll{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:11px;background:var(--card);overscroll-behavior:contain}
+.teacher-evaluation-matrix-table{width:100%;min-width:900px;border-collapse:collapse;text-align:center;font-size:12px}
+.teacher-evaluation-matrix-table caption{text-align:right;padding:9px;color:var(--muted);font-size:11px}
+.teacher-evaluation-matrix-table th,.teacher-evaluation-matrix-table td{padding:7px 6px;border:1px solid var(--line);white-space:nowrap}
+.teacher-evaluation-matrix-table thead th{position:sticky;top:0;z-index:1;background:var(--card);color:var(--text)}
+.teacher-evaluation-matrix-table tbody th{position:sticky;right:0;z-index:1;background:var(--card);text-align:right}
+.teacher-evaluation-matrix-student{padding:4px 7px;background:transparent;color:var(--primary);box-shadow:none;text-align:right;white-space:nowrap}
+.teacher-evaluation-matrix-grade{font-weight:800;color:var(--primary)}
+.teacher-evaluation-matrix-grade.is-empty{color:var(--muted);font-weight:500}
+#studentEvaluationSchoolYear{max-width:340px;margin:0 0 10px}
+#teacherEvaluationSchoolYearPicker{max-width:360px;margin:0 0 10px}
+.practice-hint-tools{display:grid;gap:7px;margin:8px 0}
+.practice-hint-tools button{justify-self:start;min-height:42px}
+.practice-hint-message{padding:10px 12px;border:1px solid color-mix(in srgb,var(--primary) 28%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--primary) 8%,var(--card));color:var(--text);font-size:13px;line-height:1.8}
 @media(max-width:560px){
   #teacherNav.teacher-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
   #teacherNav.teacher-section-grid .teacher-section-tile{min-height:142px;padding:13px 11px;gap:7px;border-radius:16px!important}
@@ -2465,14 +2589,49 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
   #teacherNav.teacher-section-grid{gap:7px}
   #teacherNav.teacher-section-grid .teacher-section-tile{padding:10px 8px;min-height:132px}
 }
+
+/* User-facing onboarding, theme, responsive tables, and keyboard/accessibility helpers. */
+:root{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+.skip-link{position:fixed;z-index:10000;top:-80px;right:12px;padding:10px 14px;background:var(--primary);color:#fff;border-radius:12px;font-weight:800;box-shadow:0 4px 16px #0003}
+.skip-link:focus{top:12px}
+.home-tools{display:flex;flex-wrap:wrap;align-items:end;gap:9px;margin:14px 0 6px}
+.home-tools .theme-field{margin:0;min-width:190px;max-width:260px;flex:1}
+.start-guide{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink)}
+.start-guide summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.start-guide ol{margin:8px 0;padding-right:24px}
+.start-guide li{margin:4px 0}
+.student-a11y-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.student-a11y-tools button{min-height:44px}
+#studentAppNav small{font-size:12px;line-height:1.5}
+.student-accounts-list{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.student-accounts-list table{width:100%;min-width:560px;border-collapse:collapse}
+.times-poster{max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:thin}
+@media(max-width:560px){
+  .home-tools .theme-field{flex-basis:100%;max-width:none}
+  .times-columns{grid-template-columns:repeat(5,minmax(76px,1fr));min-width:395px}
+  .times-column li{font-size:12px;line-height:1.5}
+  .student-accounts-list table{min-width:600px}
+}
 </style>
 
 
 
 </head>
-<body data-build="chahromiha-v5-20261016-custom-lessons"><main class="wrap">
-<header class="hero"><div class="brand"><div class="logo"><img src="./icons/app-icon-2.png" alt="نشان فضانورد کتاب‌به‌دست چهارمی‌ها" width="66" height="66" decoding="async"></div><div><h1>چهارمی ها</h1><p>همهٔ کتاب‌های پایهٔ چهارم، در یک جا</p><small class="teacher-name" data-teacher-name>آموزگار: نظامی</small></div></div><div class="hero-statusline"><span class="hero-status-dot"></span><span>محیط یادگیری، تمرین و مرور درس‌های چهارم</span><span class="hero-mini-badge">GRADE 4</span></div></header>
-<section class="card" id="home"><div class="home-kicker"><span>📚</span> چهارمی ها</div><h2>سلام دانش‌آموز چهارمی! کدام کتاب را می‌خواهی شروع کنی؟</h2><div class="grid"><button id="studentEnter">🎒 ورود دانش‌آموز</button><button class="outline" id="teacherEnter">🧑‍🏫 ورود معلم</button></div><p class="muted">بعد از ورود، کتاب موردنظرت را انتخاب کن و آموزش، یادآوری، تمرین و آزمون همان درس را باز کن.</p><div class="mission-strip"><div class="mission-chip"><span>📖</span><b>یادگیری</b><small>درس را مرحله‌به‌مرحله بخوان</small></div><div class="mission-chip"><span>✏️</span><b>تمرین</b><small>دانسته‌هایت را بسنج</small></div><div class="mission-chip"><span>🌟</span><b>پیشرفت</b><small>قدم‌به‌قدم بهتر شو</small></div></div><div class="notice adventure-note">🧭 برای شروع، با حساب دانش‌آموز وارد شو؛ سپس یکی از کتاب‌های پایهٔ چهارم را انتخاب کن. بخش‌های هر کتاب متناسب با همان درس نمایش داده می‌شوند.</div></section>
+<body data-build="chahromiha-v5-20261016-custom-lessons"><a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a><main id="mainContent" class="wrap">
+<header class="hero"><div class="brand"><div class="logo"><img src="./icons/app-icon-192.png" alt="نشان فضانورد کتاب‌به‌دست چهارمی‌ها" width="66" height="66" decoding="async"></div><div><h1>چهارمی ها</h1><p>همهٔ کتاب‌های پایهٔ چهارم، در یک جا</p><small class="teacher-name" data-teacher-name>آموزگار: نظامی</small></div></div><div class="hero-statusline"><span class="hero-status-dot"></span><span>محیط یادگیری، تمرین و مرور درس‌های چهارم</span><span class="hero-mini-badge">GRADE 4</span></div></header>
+<section class="card" id="home"><div class="home-kicker"><span>📚</span> چهارمی ها</div><h2>سلام دانش‌آموز چهارمی! کدام کتاب را می‌خواهی شروع کنی؟</h2><div class="grid"><button id="studentEnter">🎒 ورود دانش‌آموز</button><button class="outline" id="teacherEnter">🧑‍🏫 ورود معلم</button></div><p class="muted">بعد از ورود، کتاب موردنظرت را انتخاب کن و آموزش، یادآوری، تمرین و آزمون همان درس را باز کن.</p><div class="mission-strip"><div class="mission-chip"><span>📖</span><b>یادگیری</b><small>درس را مرحله‌به‌مرحله بخوان</small></div><div class="mission-chip"><span>✏️</span><b>تمرین</b><small>دانسته‌هایت را بسنج</small></div><div class="mission-chip"><span>🌟</span><b>پیشرفت</b><small>قدم‌به‌قدم بهتر شو</small></div></div><div class="notice adventure-note">🧭 برای شروع، با حساب دانش‌آموز وارد شو؛ سپس یکی از کتاب‌های پایهٔ چهارم را انتخاب کن. بخش‌های هر کتاب متناسب با همان درس نمایش داده می‌شوند.</div><div class="home-tools" aria-label="تنظیمات و راهنمای برنامه">
+  <label class="field theme-field" for="themePreference">تم برنامه<select id="themePreference"><option value="system">هماهنگ با دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label>
+  <button id="installAppButton" class="outline" type="button">📲 نصب برنامه</button>
+  <button id="restartStartGuide" class="outline" type="button">🧭 نمایش راهنمای شروع</button>
+</div>
+<p id="installStatus" class="muted" role="status" aria-live="polite"></p>
+<details id="startGuide" class="start-guide" open>
+  <summary>راهنمای سه‌مرحله‌ای شروع</summary>
+  <ol><li>با حساب دانش‌آموز وارد شو و کتاب موردنظرت را انتخاب کن.</li><li>درس را بخوان و بعد تمرین یا آزمون همان درس را انجام بده.</li><li>از کارنامه، پیشرفت ثبت‌شده‌ات را ببین؛ هر وقت خواستی این راهنما را دوباره باز کن.</li></ol>
+  <button id="finishStartGuide" class="outline" type="button">متوجه شدم؛ ادامه می‌دهم</button>
+</details>
+</section>
 <section id="studentNamePage" class="card hidden login-page" aria-labelledby="studentLoginTitle">
   <div class="login-art">🚀 <span>مأموریت شروع می‌شود!</span></div>
   <h2 id="studentLoginTitle">🎒 ورود دانش‌آموز به چهارمی ها</h2>
@@ -2498,6 +2657,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
 <button type="button" data-app-view="report"><span>📈</span><small>کارنامه</small></button>
 <button type="button" data-app-view="profile"><span>👤</span><small>پروفایل</small></button>
 </nav>
+<div class="student-a11y-tools"><button id="readCurrentText" class="outline" type="button" aria-pressed="false">🔊 خواندن متن این بخش</button><span id="readAloudStatus" class="muted" role="status" aria-live="polite"></span></div>
 <button type="button" id="studentStageBack" class="student-stage-back hidden" aria-label="بازگشت به صفحه قبل" title="بازگشت به صفحه قبل"><span aria-hidden="true">⬅️</span><span>بازگشت به صفحه قبل</span></button>
 <div id="assignmentsStudentView" class="student-screen hidden"><div class="card"><div class="row"><h2>📋 فعالیت‌های کلاسی</h2><button id="refreshStudentAssignments" class="outline" type="button">به‌روزرسانی</button></div><p class="muted">تمرین‌ها و آزمون‌هایی که معلم برای کلاس منتشر کرده اینجا نمایش داده می‌شوند.</p><div id="studentAssignmentList" class="notice">برای دیدن فعالیت‌ها وارد حساب دانش‌آموز شو.</div><div id="studentAssignmentRunner" class="hidden"><h3 id="studentAssignmentTitle"></h3><p id="studentAssignmentProgress" class="muted"></p><div id="studentAssignmentQuestion" class="item"></div><div id="studentAssignmentFeedback" class="notice hidden" role="status"></div><div class="grid"><button id="studentAssignmentSubmit" type="button">ثبت پاسخ</button><button id="studentAssignmentNext" class="outline hidden" type="button">سؤال بعدی</button></div></div></div></div>
 <div id="profileView" class="student-screen hidden">
@@ -2516,6 +2676,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
 <section id="studentMonthlyEvaluationReport" class="card student-monthly-evaluation-report" aria-live="polite">
   <div class="row" style="flex-wrap:wrap;align-items:flex-start"><div><h2>📋 کارنامهٔ ارزشیابی ماهانه</h2><p class="muted">ارزشیابی‌هایی که معلم برای تو ثبت کرده است در اینجا نمایش داده می‌شود.</p></div><button type="button" id="refreshStudentMonthlyEvaluations" class="outline">🔄 تازه‌سازی کارنامه</button></div>
   <div id="studentMonthlyEvaluationStatus" class="notice" role="status">در حال آماده‌سازی کارنامهٔ ارزشیابی…</div>
+  <label class="field" for="studentEvaluationSchoolYear">بایگانی سال تحصیلی</label>
+  <select id="studentEvaluationSchoolYear" aria-label="انتخاب سال تحصیلی کارنامه"></select>
   <div id="studentMonthlyEvaluationCards" class="student-monthly-evaluation-cards"><div class="notice">هنوز کارنامه بارگذاری نشده است.</div></div>
 </section>
 
@@ -2653,9 +2815,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
 </section>
 <div id="mathChapterLessonView" class="card hidden"><div class="row"><h2>📘 آموزش فصل ریاضی</h2></div><div id="chapterLesson" class="item hidden" aria-live="polite"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><h3 id="chapterLessonTitle">آموزش فصل</h3><span class="pill" id="chapterLessonTag">یاد بگیر</span></div></div><div id="chapterLessonBody"></div><button class="outline" id="chapterToPractice" style="width:100%;margin-top:10px">✏️ تمرین همین فصل</button></div></div>
 <section id="teacherGate" class="card hidden"><div class="row"><h2>🧑‍🏫 ورود معلم</h2><button class="outline" id="teacherBack">بازگشت</button></div><label class="field" for="teacherEmail">ایمیل معلم</label><input id="teacherEmail" type="email" placeholder="ایمیل معلم در نسخه آنلاین"><label class="field" for="teacherPassword">رمز عبور</label><input id="teacherPassword" type="password" placeholder="رمز ورود معلم را وارد کن"><button id="demoTeacherLogin" style="width:100%;margin-top:12px">ورود به پنل معلم</button></section>
-<section id="teacher" class="hidden"><div class="card"><div class="row"><h2>🧑‍🏫 پنل معلم</h2><button class="outline" id="teacherHome">🚪 خروج</button></div><div class="teacher-preview-entry"><div class="teacher-preview-copy"><b>پیش‌نمایش پنل دانش‌آموز</b><small>تمرین‌ها و محیط دانش‌آموز را بدون خروج از حساب معلم ببین.</small></div><button id="teacherStudentPreview" type="button">🎒 مشاهده پنل دانش‌آموز</button></div><div class="nav teacher-section-grid" id="teacherNav" aria-label="انتخاب بخش پنل معلم">
+<section id="teacher" class="hidden"><div class="card"><div class="row"><h2>🧑‍🏫 پنل معلم</h2><button class="outline" id="teacherHome">🚪 خروج</button></div><div class="teacher-preview-entry"><div class="teacher-preview-copy"><b>پیش‌نمایش پنل دانش‌آموز</b><small>تمرین‌ها و محیط دانش‌آموز را بدون خروج از حساب معلم ببین.</small></div><button id="teacherStudentPreview" type="button">🎒 مشاهده پنل دانش‌آموز</button></div><nav class="nav teacher-section-grid" id="teacherNav" aria-label="انتخاب بخش پنل معلم">
   <button type="button" class="teacher-section-tile" data-tab="presence"><span class="teacher-tile-icon" aria-hidden="true">🗓️</span><b>تقویم حضور</b><small>بررسی روزهای حضور و وضعیت آنلاین</small></button> <button type="button" class="teacher-section-tile" data-tab="overview"><span class="teacher-tile-icon" aria-hidden="true">📊</span><b>نمای کلی</b><small>نمایش خلاصهٔ وضعیت کلاس و نتایج</small></button> <button type="button" class="teacher-section-tile" data-tab="curriculum"><span class="teacher-tile-icon" aria-hidden="true">📚</span><b>کتاب و سرفصل</b><small>مدیریت درس‌ها و دسترسی‌ها</small></button> <button type="button" class="teacher-section-tile" data-tab="evaluations"><span class="teacher-tile-icon" aria-hidden="true">🧾</span><b>ارزشیابی ماهانه</b><small>ثبت ارزشیابی حضوری هر دانش‌آموز</small></button> <button type="button" class="teacher-section-tile" data-tab="assignments"><span class="teacher-tile-icon" aria-hidden="true">📝</span><b>تمرین و آزمون</b><small>آماده‌سازی و انتشار فعالیت‌ها</small></button> <button type="button" class="teacher-section-tile" data-tab="results"><span class="teacher-tile-icon" aria-hidden="true">📈</span><b>بازخورد نمرات</b><small>بررسی پاسخ‌ها و نتیجهٔ آزمون‌ها</small></button> <button type="button" class="teacher-section-tile" data-tab="students"><span class="teacher-tile-icon" aria-hidden="true">👩‍🎓</span><b>حساب دانش‌آموزان</b><small>ساخت و مدیریت حساب‌های کلاس</small></button> <button type="button" class="teacher-section-tile" data-tab="questions"><span class="teacher-tile-icon" aria-hidden="true">🗂️</span><b>بانک سؤال</b><small>مدیریت سؤال‌های هر کتاب</small></button> <button type="button" class="teacher-section-tile" data-tab="reports"><span class="teacher-tile-icon" aria-hidden="true">📑</span><b>گزارش‌ها</b><small>گزارش‌های عملکرد و پیشرفت</small></button> <button type="button" class="teacher-section-tile" data-tab="settings"><span class="teacher-tile-icon" aria-hidden="true">⚙️</span><b>تنظیمات</b><small>تنظیمات فعلی کلاس و برنامه</small></button>
-</div>
+</nav>
 <button type="button" id="teacherStageBack" class="student-stage-back hidden" aria-label="بازگشت به انتخاب بخش‌های پنل معلم" title="بازگشت به صفحهٔ انتخاب بخش‌ها"><span aria-hidden="true">⬅️</span><span>بازگشت به انتخاب بخش‌ها</span></button>
 <div id="tab-overview" class="tabpane"><div class="grid3"><div class="metric"><span class="muted">درس‌های فعال در همهٔ کتاب‌ها</span><strong id="teacherActiveLessonCount">۰</strong></div><div class="metric"><span class="muted">کتاب‌های دارای درس باز</span><strong id="teacherActiveBookCount">۰</strong></div><div class="metric"><span class="muted">تعداد کتاب‌های برنامه</span><strong id="teacherBookTotalCount">۶</strong></div></div><h3 style="margin-top:16px">وضعیت دسترسی درس‌ها به تفکیک کتاب</h3><p class="muted">تعداد درس‌های باز و عنوان همان درس‌ها، بر اساس تنظیمات فعلی کلاس و زمان‌بندی دسترسی، در این فهرست نمایش داده می‌شود.</p><div id="teacherCourseOverviewList" class="stack"></div><div id="teacherOverviewStatus" class="notice">برای مشاهدهٔ وضعیت دقیق، تنظیمات کتاب‌های کلاس از سرور دریافت می‌شود.</div><section class="item" style="margin-top:16px"><h3>📝 برگه‌های آزمون و پاسخ دانش‌آموزان</h3><p class="muted">آزمون‌ها و تمرین‌های ثبت‌شده را به تفکیک دانش‌آموز ببین؛ متن سؤال، پاسخ دانش‌آموز و نتیجهٔ هر پاسخ نمایش داده می‌شود.</p><div id="teacherOverviewStudentCards" class="teacher-student-grid" aria-label="فهرست دانش‌آموزان کلاس"></div><div id="teacherOverviewStudentDetail" class="teacher-student-detail hidden" aria-live="polite"></div><label class="field" for="teacherOverviewStudentFilter">فیلتر برگه‌های ثبت‌شده</label><select id="teacherOverviewStudentFilter"><option value="all">همهٔ دانش‌آموزان</option></select><div id="teacherOverviewPapers" class="stack" style="margin-top:12px"><div class="notice">برای دریافت برگه‌ها، پنل معلم را باز کن و منتظر بارگذاری گزارش آنلاین بمان.</div></div></section></div>
 
@@ -2667,6 +2829,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
   <div id="teacherEvaluationStatus" class="notice" role="status">برای شروع، یکی از ماه‌ها را انتخاب کن.</div>
   <div id="teacherEvaluationMonthPicker">
     <h4>انتخاب ماه یا نوبت ارزشیابی</h4>
+    <label class="field" for="teacherEvaluationSchoolYearPicker">سال تحصیلی (بایگانی ۱۱ سال اخیر)</label>
+    <select id="teacherEvaluationSchoolYearPicker" aria-label="انتخاب سال تحصیلی ارزشیابی"></select>
     <div id="teacherEvaluationMonthGrid" class="teacher-evaluation-month-grid"></div>
   </div>
   <div id="teacherEvaluationEditor" class="hidden">
@@ -2686,6 +2850,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
       </div>
       <button type="button" id="saveTeacherEvaluation" style="width:100%">💾 ذخیرهٔ ارزشیابی این دانش‌آموز</button>
       <div id="teacherEvaluationSaveStatus" class="notice" role="status" style="margin-top:10px">بعد از انتخاب معیارها، دکمهٔ ذخیره را بزن.</div>
+      <details id="teacherEvaluationClassMatrix" class="teacher-evaluation-matrix">
+        <summary>نمای شبکه‌ای ارزشیابی کل کلاس</summary>
+        <p class="muted">برای مقایسهٔ وضعیت همهٔ دانش‌آموزان در همین ماه، یک نام را انتخاب کن تا فرم همان دانش‌آموز باز شود.</p>
+        <div id="teacherEvaluationMatrixMount" aria-live="polite"><p class="muted">پس از بارگذاری فهرست کلاس، ماتریس اینجا نمایش داده می‌شود.</p></div>
+      </details>
     </div>
   </div>
 </div>
@@ -3640,13 +3809,58 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
   const difficultyFilter=$('practiceDifficultyFilter');
   if(difficultyFilter){difficultyFilter.value='all';const cell=difficultyFilter.parentElement;if(cell)cell.style.display='none';const parent=cell?.parentElement;if(parent)parent.style.gridTemplateColumns='1fr'}
   getPracticeFilteredList=function(){const mode=$('practiceSetMode')?.value||'chapter',type=$('practiceTypeFilter')?.value||'all',difficulty=$('practiceDifficultyFilter')?.value||'all';if(courseSettingsBySubject.math?.allowPractice===false||!isCourseLessonOpen('math',Number($('bookPracticeTopic')?.value||1)))return [];if(mode==='term1'||mode==='term2'){window.__termPracticeCache=window.__termPracticeCache||{};if(!window.__termPracticeCache[mode]&&typeof buildTermQuestionSet==='function')window.__termPracticeCache[mode]=buildTermQuestionSet(mode);return (window.__termPracticeCache[mode]||[]).filter(q=>isCourseLessonOpen('math',Number(q.chapter||1))&&(type==='all'||(q.type||'mc')===type))}const chapter=Number($('bookPracticeTopic').value);return (practiceBank[chapter]||[]).filter(q=>(type==='all'||(q.type||'mc')===type)&&(difficulty==='all'||(q.difficulty||'medium')===difficulty))};
+  let practiceHintStage=0;
+  function practiceHintText(q,stage){
+    const prompt=String(q?.q||''),skill=String(q?.skill||'این مبحث');
+    const topic=(prompt+' '+skill).toLowerCase();
+    if(stage===1)return 'سرنخ اول · این پرسش از مبحث «'+skill+'» است. اول مشخص کن سؤال چه چیزی می‌خواهد و کدام عددها یا واژه‌ها برای پاسخ لازم‌اند؛ هنوز لازم نیست جواب را حساب کنی.';
+    const hints=[
+      [/الگو|دنباله|بعدی|ادامه/, 'اختلاف یا رابطهٔ بین چند گام پیاپی را پیدا کن؛ قانون را روی دست‌کم دو جفت عدد بررسی کن و بعد یک گام جلو برو.'],
+      [/کسر|صورت|مخرج|ربع|نصف/, 'واحد کامل را مشخص کن؛ مخرج تعداد قسمت‌های مساوی کل و صورت تعداد قسمت‌های انتخاب‌شده را نشان می‌دهد.'],
+      [/مساحت/, 'مساحت، اندازهٔ سطح داخل شکل است؛ واحد مربع را فراموش نکن و فقط ضلع‌های لازم برای شکل را به کار ببر.'],
+      [/محیط/, 'محیط یعنی دور شکل؛ طول همهٔ ضلع‌ها را جمع کن و اگر ضلع‌ها برابرند، از تعداد ضلع‌ها کمک بگیر.'],
+      [/تقریب|گرد کردن|نزدیک‌ترین/, 'مرتبهٔ موردنظر را پیدا کن و فقط رقم سمت راست آن را برای تصمیم دربارهٔ گرد کردن بررسی کن.'],
+      [/تقسیم|باقی.?مانده|گروه مساوی/, 'مشخص کن تعداد گروه‌ها خواسته شده یا سهم هر گروه؛ در پایان، باقی‌مانده باید از اندازهٔ هر گروه کوچک‌تر باشد.'],
+      [/ضرب|چند برابر|ردیف|ستون/, 'ضرب را به گروه‌های برابر یا حاصل‌ضرب‌های کوچک‌تر تجزیه کن و ارزش مکانی دهگان و صدگان را نگه دار.'],
+      [/زاویه/, 'اندازهٔ زاویه به بازشدگی دو ضلع وابسته است، نه بلندی آن‌ها؛ آن را با زاویهٔ راست مقایسه کن.'],
+      [/زمان|ساعت|دقیقه/, 'برای تبدیل ساعت و دقیقه از رابطهٔ ۶۰ دقیقه = ۱ ساعت استفاده کن و زمان شروع و پایان را جدا بنویس.']
+    ];
+    const match=hints.find(([pattern])=>pattern.test(topic));
+    return 'سرنخ دوم · '+(match?match[1]:'اطلاعات لازم را از متن جدا کن، روش حل همان مبحث را اجرا کن و پاسخ را با خواستهٔ سؤال دوباره بسنج؛ راه‌حل کامل بعد از بررسی پاسخ نمایش داده می‌شود.');
+  }
+  function ensurePracticeHintTools(){
+    if($('bookPracticeHintButton'))return;
+    const box=$('bookPracticeBox'),visual=$('bookPracticeVisualAid');
+    if(!box)return;
+    const tools=document.createElement('div');tools.className='practice-hint-tools';
+    const button=document.createElement('button');button.type='button';button.id='bookPracticeHintButton';button.className='outline';button.textContent='💡 گرفتن سرنخ';
+    const message=document.createElement('div');message.id='bookPracticeHintMessage';message.className='practice-hint-message hidden';message.setAttribute('role','status');message.setAttribute('aria-live','polite');
+    tools.append(button,message);
+    if(visual?.parentElement===box)visual.insertAdjacentElement('afterend',tools);else box.prepend(tools);
+    button.addEventListener('click',()=>{
+      if(!currentPractice||practiceHintStage>=2)return;
+      practiceHintStage++;
+      message.textContent=practiceHintText(currentPractice,practiceHintStage);
+      message.classList.remove('hidden');
+      button.textContent=practiceHintStage===1?'💡 سرنخ دوم':'سرنخ‌ها نمایش داده شدند';
+      button.disabled=practiceHintStage>=2;
+    });
+  }
+  ensurePracticeHintTools();
   newBookPractice=function(){
-    const filtered=getPracticeFilteredList();selectedPracticeAnswer=null;practiceWasChecked=false;
+    const filtered=getPracticeFilteredList();selectedPracticeAnswer=null;practiceWasChecked=false;practiceHintStage=0;
     $('checkBookPractice').disabled=false;$('checkBookPractice').textContent='بررسی پاسخ';$('bookPracticeBox').classList.remove('hidden');$('bookPracticeFeedback').classList.add('hidden');$('bookPracticeAnswer').value='';
-    if(!filtered.length){currentPractice=null;$('bookPracticeSkill').textContent='در این فهرست سؤالی پیدا نشد.';$('bookPracticeQuestion').textContent='فصل دیگری یا نوع دیگری از سؤال را انتخاب کن.';$('bookPracticeOptions').innerHTML='';$('bookPracticeOptions').classList.add('hidden');$('bookPracticeAnswer').classList.add('hidden');updatePracticeStats();return}
+    const hintButton=$('bookPracticeHintButton'),hintMessage=$('bookPracticeHintMessage');if(hintButton){hintButton.disabled=true;hintButton.textContent='💡 گرفتن سرنخ'}if(hintMessage){hintMessage.textContent='';hintMessage.classList.add('hidden')}
+    if(!filtered.length){currentPractice=null;if(hintButton)hintButton.hidden=true;$('bookPracticeSkill').textContent='در این فهرست سؤالی پیدا نشد.';$('bookPracticeQuestion').textContent='فصل دیگری یا نوع دیگری از سؤال را انتخاب کن.';$('bookPracticeOptions').innerHTML='';$('bookPracticeOptions').classList.add('hidden');$('bookPracticeAnswer').classList.add('hidden');updatePracticeStats();return}
     let fresh=filtered.filter(q=>!practiceSeen.has(q.q));if(!fresh.length){practiceSeen.clear();fresh=filtered.slice()}
-    const chosen=fresh[Math.floor(Math.random()*fresh.length)];practiceSeen.add(chosen.q);currentPractice=shuffledQuestion(chosen);
-    $('bookPracticeSkill').textContent=`فصل ${fa($('bookPracticeTopic').value)} · ${currentPractice.skill||'تمرین ریاضی'} · ${questionTypeLabel(currentPractice)}`;
+    const history=typeof window.__yareStudentProgressSnapshot==='function'?(window.__yareStudentProgressSnapshot().questionHistory||{}):{};
+    const reviewRows=filtered.filter(q=>{const record=history[practiceHistoryKey(q)];return record&&(Number(record.incorrect)||0)>(Number(record.correct)||0)});
+    const reviewFresh=reviewRows.filter(q=>!practiceSeen.has(q.q)),reviewPool=reviewFresh.length?reviewFresh:reviewRows;
+    const reviewPicked=reviewPool.length>0&&Math.random()<0.7;
+    const pool=reviewPicked?reviewPool:fresh;
+    const chosen=pool[Math.floor(Math.random()*pool.length)];practiceSeen.add(chosen.q);currentPractice=shuffledQuestion(chosen);
+    if(hintButton){hintButton.hidden=false;hintButton.disabled=false}
+    $('bookPracticeSkill').textContent=`فصل ${fa($('bookPracticeTopic').value)} · ${currentPractice.skill||'تمرین ریاضی'} · ${questionTypeLabel(currentPractice)}${reviewPicked?' · مرور هدفمند':''}`;
     $('bookPracticeQuestion').textContent=currentPractice.q;paintMathQuestionVisual(currentPractice,$('bookPracticeVisualAid'));renderAnswerControls(currentPractice,'bookPracticeOptions','bookPracticeAnswer','practiceOption',v=>selectedPracticeAnswer=v);updatePracticeStats();
   };
   if($('newBookPractice'))$('newBookPractice').onclick=newBookPractice;
@@ -3851,7 +4065,7 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     const targets={home:'studentHomeView',reminders:'remindersView',learn:nonMath?'otherSubjectsView':'bookView',practice:nonMath?'otherSubjectsView':'bookView',exam:nonMath?'otherSubjectsView':'bookView',subjects:'otherSubjectsView',assignments:'assignmentsStudentView',report:'studentReportView',profile:'profileView'};
     ['studentHomeView','remindersView','bookView','mathChapterLessonView','otherSubjectsView','assignmentsStudentView','studentReportView','profileView'].forEach(id=>$(id)?.classList.add('hidden'));
     const target=targets[view]||'studentHomeView';$(target)?.classList.remove('hidden');
-    document.querySelectorAll('#studentAppNav [data-app-view]').forEach(b=>b.classList.toggle('active',b.dataset.appView===view));
+    document.querySelectorAll('#studentAppNav [data-app-view]').forEach(b=>{const active=b.dataset.appView===view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     if(view==='home'){
       activeStudentSubject='';
       $('studentSubjectHub')?.classList.remove('hidden');$('mathHomeMenu')?.classList.add('hidden');
@@ -3891,6 +4105,8 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     if(view==='profile')renderProfileProgressChart();
     if(view==='assignments')loadStudentAssignments();
     yareScrollToSectionNav();
+    const heading=$(target)?.querySelector('h1,h2,h3');
+    if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
   }
   function syncPracticeModeUI(){
     const mode=$('practiceSetMode')?.value||'chapter';
@@ -3998,6 +4214,20 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     }
     pingStudentPresence();
   }
+  async function logoutCloudSession(){
+    const session=cloudSession;
+    let revoked=!session||!!session.offline||!session.access_token;
+    if(session?.access_token&&!session.offline){
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),5000);
+      try{
+        const response=await fetch(CLOUD_URL+'/auth/v1/logout',{method:'POST',headers:cloudHeaders(session.access_token),cache:'no-store',credentials:'omit',signal:controller.signal});
+        revoked=response.ok;
+      }catch{revoked=false}finally{clearTimeout(timeout)}
+    }
+    clearCloudSession(true);
+    if(!revoked)window.alert('از این دستگاه خارج شدی، اما ابطال نشست در سرور تأیید نشد. اتصال اینترنت را بررسی کن و در صورت نیاز دوباره تلاش کن.');
+  }
   function clearCloudSession(returnHome=true){
     cloudSession=null;try{sessionStorage.removeItem(CLOUD_SESSION_KEY)}catch{}
     window.__fouramiOfflineMode?.resetUnlockedPackage?.();
@@ -4029,9 +4259,9 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
   $('studentEnter').onclick=()=>show('studentNamePage');
   $('studentLoginBack').onclick=()=>show('home');
   $('teacherEnter').onclick=()=>show('teacherGate');
-  $('studentBack').onclick=()=>{if(cloudSession?.studentViewAsTeacher){cloudSession.studentViewAsTeacher=false;show('teacher');yareTeacherShowSectionMenu();return}clearCloudSession(true)};
+  $('studentBack').onclick=async()=>{if(cloudSession?.studentViewAsTeacher){cloudSession.studentViewAsTeacher=false;show('teacher');yareTeacherShowSectionMenu();return}await logoutCloudSession()};
   $('teacherBack').onclick=()=>show('home');
-  $('teacherHome').onclick=()=>clearCloudSession(true);
+  $('teacherHome').onclick=logoutCloudSession;
 
   function setBusy(button,busy,label){if(!button)return;button.disabled=busy;if(busy){button.dataset.oldLabel=button.textContent;button.textContent=label||'در حال بررسی…'}else{button.textContent=button.dataset.oldLabel||button.textContent;delete button.dataset.oldLabel}}
   function friendlyAuthError(e){
@@ -4208,10 +4438,11 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
         const p=document.createElement('p');p.className='muted';p.textContent='هنوز حساب دانش‌آموزی برای این کلاس ثبت نشده است.';list.appendChild(p);
       }else{
         const table=document.createElement('table');table.className='student-accounts-table';
+        const caption=document.createElement('caption');caption.textContent='حساب‌های دانش‌آموزان این کلاس';table.appendChild(caption);
         const thead=document.createElement('thead'),headRow=document.createElement('tr');
         [
-          ['ردیف','row-number'],['نام و نام خانوادگی',''],['نام کاربری',''],['رمز عبور',''],['تاریخ ثبت','']
-        ].forEach(([label,cls])=>{const th=document.createElement('th');th.textContent=label;if(cls)th.className=cls;headRow.appendChild(th)});
+          ['ردیف','row-number'],['نام و نام خانوادگی',''],['نام کاربری',''],['وضعیت رمز',''],['تاریخ ثبت','']
+        ].forEach(([label,cls])=>{const th=document.createElement('th');th.scope='col';th.textContent=label;if(cls)th.className=cls;headRow.appendChild(th)});
         thead.appendChild(headRow);table.appendChild(thead);
         const tbody=document.createElement('tbody');
         students.forEach((student,index)=>{
@@ -4219,32 +4450,27 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
           const number=document.createElement('td');number.className='row-number';number.textContent=(index+1).toLocaleString('fa-IR');tr.appendChild(number);
           const name=document.createElement('td');name.textContent=student.display_name||'—';tr.appendChild(name);
           const username=document.createElement('td');username.className='username';username.textContent=student.student_code||'—';tr.appendChild(username);
-          const password=document.createElement('td');password.className='password-cell';
-          if(student.initial_password){
-            password.textContent=student.initial_password;
-          }else{
-            password.textContent='ثبت نشده ';
-            const reset=document.createElement('button');reset.type='button';reset.className='outline';reset.style.marginInlineStart='8px';reset.textContent='تعیین رمز';
-            reset.onclick=async()=>{
-              const newPassword=window.prompt('رمز جدید برای «'+(student.display_name||student.student_code)+'» را وارد کن (حداقل ۶ نویسه):');
-              if(newPassword===null)return;
-              if(newPassword.length<6||newPassword.length>128){alert('رمز باید حداقل ۶ و حداکثر ۱۲۸ نویسه داشته باشد.');return}
-              reset.disabled=true;
-              try{
-                await cloudFetch('/functions/v1/manage-student-accounts',{method:'POST',body:{action:'set_password',student_id:student.id,password:newPassword}});
-                status.textContent='رمز حساب «'+(student.display_name||student.student_code)+'» تغییر کرد و در فهرست ذخیره شد.';
-                await loadStudentAccounts();
-              }catch(e){status.textContent='تغییر رمز ناموفق بود: '+cloudMessage(e);reset.disabled=false}
-            };
-            password.appendChild(reset);
-          }
+          const password=document.createElement('td');password.className='password-cell';password.textContent='برای امنیت نمایش داده نمی‌شود';
+          const reset=document.createElement('button');reset.type='button';reset.className='outline';reset.style.marginInlineStart='8px';reset.textContent='تعیین / تغییر رمز';
+          reset.onclick=async()=>{
+            const newPassword=window.prompt('رمز جدید برای «'+(student.display_name||student.student_code)+'» را وارد کن (حداقل ۶ نویسه):');
+            if(newPassword===null)return;
+            if(newPassword.length<6||newPassword.length>128){alert('رمز باید حداقل ۶ و حداکثر ۱۲۸ نویسه داشته باشد.');return}
+            reset.disabled=true;
+            try{
+              await cloudFetch('/functions/v1/manage-student-accounts',{method:'POST',body:{action:'set_password',student_id:student.id,password:newPassword}});
+              status.textContent='رمز حساب «'+(student.display_name||student.student_code)+'» تغییر کرد؛ متن رمز در فهرست نمایش داده نمی‌شود.';
+              await loadStudentAccounts();
+            }catch(e){status.textContent='تغییر رمز ناموفق بود: '+cloudMessage(e);reset.disabled=false}
+          };
+          password.appendChild(reset);
           tr.appendChild(password);
           const created=document.createElement('td');created.textContent=student.created_at?new Date(student.created_at).toLocaleDateString('fa-IR'):'—';tr.appendChild(created);
           tbody.appendChild(tr);
         });
         table.appendChild(tbody);list.appendChild(table);
       }
-      status.textContent='جمع حساب‌های این کلاس: '+students.length.toLocaleString('fa-IR')+' نفر. برای حساب‌های قدیمی، رمز قبلی قابل بازیابی نیست؛ با «تعیین رمز» رمز جدید تعیین کن.';
+      status.textContent='جمع حساب‌های این کلاس: '+students.length.toLocaleString('fa-IR')+' نفر. رمزها از این فهرست قابل مشاهده یا بازیابی نیستند؛ برای تغییر از دکمهٔ هر ردیف استفاده کن.';
       status.style.color='';
     }catch(e){
       status.textContent='بارگذاری فهرست ناموفق بود: '+cloudMessage(e);
@@ -4521,24 +4747,44 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
   let yareTeacherEvaluationRecords=new Map();
   let yareTeacherEvaluationSelectedMonth=null;
   let yareTeacherEvaluationSelectedYear=null;
+  let yareTeacherEvaluationArchiveSchoolYear=null;
+  let yareStudentEvaluationRows=[];
+  let yareStudentSelectedSchoolYear=null;
   const yareTeacherStageHistory=[];
   let yareTeacherStagePendingNavigation=null;
 
-  function yareEvaluationYearForMonth(month){
-    const schoolYear=yareAttendanceSchoolStartYear(new Date());
+  function yareEvaluationYearForMonth(month,schoolYear=yareTeacherEvaluationArchiveSchoolYear||yareAttendanceSchoolStartYear(new Date())){
     return month>=7?schoolYear:schoolYear+1;
   }
   function yareEvaluationMonthSlot(month){
     return yareEvaluationMonthSlots.find(slot=>slot.month===Number(month))||null;
   }
+  function yareEvaluationSchoolYearForRecord(row){
+    const year=Number(row?.jalali_year),month=Number(row?.jalali_month);
+    if(!Number.isInteger(year)||!Number.isInteger(month)||month<1||month>12)return null;
+    return month>=7?year:year-1;
+  }
+  function yareEvaluationSchoolYearLabel(year){
+    return Number(year).toLocaleString('fa-IR')+'–'+(Number(year)+1).toLocaleString('fa-IR');
+  }
   function yareEvaluationRenderMonthGrid(){
     const grid=$('teacherEvaluationMonthGrid');
     if(!grid)return;
-    const schoolYear=yareAttendanceSchoolStartYear(new Date());
+    const currentSchoolYear=yareAttendanceSchoolStartYear(new Date());
+    if(!Number.isInteger(yareTeacherEvaluationArchiveSchoolYear))yareTeacherEvaluationArchiveSchoolYear=currentSchoolYear;
+    const yearSelect=$('teacherEvaluationSchoolYearPicker');
+    if(yearSelect){
+      if(!yearSelect.options.length){
+        yearSelect.innerHTML=Array.from({length:11},(_,offset)=>currentSchoolYear-offset).map(year=>'<option value="'+year+'">سال تحصیلی '+escapeHtml(yareEvaluationSchoolYearLabel(year))+'</option>').join('');
+      }
+      yearSelect.value=String(yareTeacherEvaluationArchiveSchoolYear);
+      yareTeacherEvaluationArchiveSchoolYear=Number(yearSelect.value)||currentSchoolYear;
+    }
+    const schoolYear=yareTeacherEvaluationArchiveSchoolYear;
     const nextYear=schoolYear+1;
-    $('teacherEvaluationSchoolYear').textContent=schoolYear.toLocaleString('fa-IR')+'–'+nextYear.toLocaleString('fa-IR');
+    $('teacherEvaluationSchoolYear').textContent=yareEvaluationSchoolYearLabel(schoolYear);
     grid.innerHTML=yareEvaluationMonthSlots.map(slot=>{
-      const year=slot.month>=7?schoolYear:nextYear;
+      const year=yareEvaluationYearForMonth(slot.month,schoolYear);
       return '<button type="button" class="teacher-evaluation-month" data-evaluation-month="'+slot.month+'"><b>'+escapeHtml(slot.title)+'</b>'+
         (slot.subtitle?'<small>'+escapeHtml(slot.subtitle)+'</small>':'<small>ماه '+slot.month.toLocaleString('fa-IR')+'</small>')+
         '<small>سال '+year.toLocaleString('fa-IR')+'</small></button>';
@@ -4571,6 +4817,7 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     if(!Array.isArray(rows))throw new Error('ساختار پاسخ ارزشیابی‌های ماهانه معتبر نیست.');
     yareTeacherEvaluationRecords=new Map(rows.map(row=>[row.student_id,row]));
     yareTeacherEvaluationRenderFields();
+    yareTeacherEvaluationRenderMatrix();
     const slot=yareEvaluationMonthSlot(month);
     $('teacherEvaluationStatus').textContent='برای '+slot.title+'، '+rows.length.toLocaleString('fa-IR')+' برگهٔ ارزشیابی ثبت‌شده از '+yareTeacherEvaluationStudents.length.toLocaleString('fa-IR')+' دانش‌آموز بارگذاری شد.';
     $('teacherEvaluationStatus').style.color='';
@@ -4584,6 +4831,28 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     });
     const saveStatus=$('teacherEvaluationSaveStatus');
     if(saveStatus)saveStatus.textContent=studentId?'معیارهای این دانش‌آموز را انتخاب یا اصلاح کن و ذخیره را بزن.':'برای ثبت ارزشیابی، ابتدا دانش‌آموز را انتخاب کن.';
+  }
+  function yareTeacherEvaluationRenderMatrix(){
+    const mount=$('teacherEvaluationMatrixMount');
+    if(!mount)return;
+    if(yareTeacherEvaluationSelectedMonth===null){
+      mount.innerHTML='<p class="muted">ابتدا ماه ارزشیابی را انتخاب کن.</p>';
+      return;
+    }
+    if(!yareTeacherEvaluationStudents.length){
+      mount.innerHTML='<p class="muted">فهرست دانش‌آموزان کلاس در دسترس نیست.</p>';
+      return;
+    }
+    const subjectHeaders=yareEvaluationSubjects.map(subject=>'<th scope="col">'+escapeHtml(subject.name)+'</th>').join('');
+    let recordedCount=0;
+    const body=yareTeacherEvaluationStudents.map(student=>{
+      const row=yareTeacherEvaluationRecords.get(student.id)||null;
+      const grades=yareEvaluationSubjects.map(subject=>row&&yareEvaluationLongLabels[row[subject.key]]?row[subject.key]:'');
+      if(grades.some(Boolean))recordedCount++;
+      const cells=grades.map(grade=>'<td><span class="teacher-evaluation-matrix-grade'+(grade?'':' is-empty')+'"'+(grade?' title="'+escapeHtml(yareEvaluationLongLabels[grade])+'"':'')+'>'+escapeHtml(grade||'—')+'</span></td>').join('');
+      return '<tr><th scope="row"><button type="button" class="teacher-evaluation-matrix-student" data-evaluation-matrix-student="'+escapeHtml(student.id)+'">'+escapeHtml(student.display_name||'دانش‌آموز')+'</button></th>'+cells+'</tr>';
+    }).join('');
+    mount.innerHTML='<p class="muted">برای '+escapeHtml(yareEvaluationSchoolYearLabel(yareTeacherEvaluationSelectedYear))+' · '+escapeHtml(yareEvaluationMonthSlot(yareTeacherEvaluationSelectedMonth)?.title||'ماه انتخاب‌شده')+'، '+recordedCount.toLocaleString('fa-IR')+' از '+yareTeacherEvaluationStudents.length.toLocaleString('fa-IR')+' دانش‌آموز دست‌کم یک معیار ثبت‌شده دارند.</p><div class="teacher-evaluation-matrix-scroll"><table class="teacher-evaluation-matrix-table"><caption>مقایسهٔ ارزشیابی ماهانه؛ برای ویرایش، نام دانش‌آموز را انتخاب کن.</caption><thead><tr><th scope="col">دانش‌آموز</th>'+subjectHeaders+'</tr></thead><tbody>'+body+'</tbody></table></div>';
   }
   async function loadTeacherEvaluations(force=true){
     const status=$('teacherEvaluationStatus');
@@ -4680,6 +4949,7 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
       const savedRow=Array.isArray(saved)?saved[0]:saved;
       yareTeacherEvaluationRecords.set(studentId,savedRow||row);
       yareTeacherEvaluationRenderFields();
+      yareTeacherEvaluationRenderMatrix();
       status.textContent='✅ ارزشیابی '+yareEvaluationMonthSlot(yareTeacherEvaluationSelectedMonth).title+' برای این دانش‌آموز ذخیره شد و در کارنامهٔ حساب او نمایش داده می‌شود.';
       status.style.color='#08774e';
     }catch(error){
@@ -4687,6 +4957,46 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
       status.style.color='#a62638';
     }finally{
       setBusy(button,false);
+    }
+  }
+  function yareStudentEvaluationRenderReport(){
+    const status=$('studentMonthlyEvaluationStatus');
+    const cards=$('studentMonthlyEvaluationCards');
+    if(!status||!cards)return;
+    const schoolYear=Number(yareStudentSelectedSchoolYear)||yareAttendanceSchoolStartYear(new Date());
+    const nextYear=schoolYear+1;
+    const recordsByMonth=new Map();
+    yareStudentEvaluationRows.forEach(row=>recordsByMonth.set(Number(row.jalali_year)+'-'+Number(row.jalali_month),row));
+    cards.innerHTML=yareEvaluationMonthSlots.map(slot=>{
+      const year=slot.month>=7?schoolYear:nextYear;
+      const row=recordsByMonth.get(year+'-'+slot.month)||null;
+      const subjectHtml=yareEvaluationSubjects.map(subject=>{
+        const grade=row&&yareEvaluationLongLabels[row[subject.key]]?row[subject.key]:'';
+        return '<div class="student-monthly-evaluation-subject"><b>'+escapeHtml(subject.name)+'</b>'+
+          (grade?'<strong>'+escapeHtml(grade)+'</strong><small>'+escapeHtml(yareEvaluationLongLabels[grade])+'</small>':'<strong class="not-recorded">ثبت نشده</strong>')+
+          '</div>';
+      }).join('');
+      return '<article class="student-monthly-evaluation-month"><h3>'+escapeHtml(slot.title)+'</h3>'+
+        (slot.subtitle?'<small>'+escapeHtml(slot.subtitle)+' · سال '+year.toLocaleString('fa-IR')+'</small>':'<small>سال '+year.toLocaleString('fa-IR')+'</small>')+
+        '<div class="student-monthly-evaluation-subjects">'+subjectHtml+'</div></article>';
+    }).join('');
+    status.textContent='کارنامهٔ ارزشیابی سال تحصیلی '+yareEvaluationSchoolYearLabel(schoolYear)+' نمایش داده شده است. موارد «ثبت نشده» هنوز از طرف معلم وارد نشده‌اند.';
+    status.style.color='';
+  }
+  function yareStudentEvaluationPopulateArchive(rows,currentYear){
+    const select=$('studentEvaluationSchoolYear');
+    const years=new Set([Number(currentYear)]);
+    rows.forEach(row=>{
+      const year=yareEvaluationSchoolYearForRecord(row);
+      if(Number.isInteger(year))years.add(year);
+    });
+    const ordered=[...years].filter(Number.isInteger).sort((a,b)=>b-a);
+    const preferred=ordered.includes(Number(yareStudentSelectedSchoolYear))?Number(yareStudentSelectedSchoolYear):
+      (ordered.includes(Number(currentYear))?Number(currentYear):ordered[0]);
+    yareStudentSelectedSchoolYear=preferred;
+    if(select){
+      select.innerHTML=ordered.map(year=>'<option value="'+year+'">سال تحصیلی '+escapeHtml(yareEvaluationSchoolYearLabel(year))+'</option>').join('');
+      select.value=String(preferred);
     }
   }
   function loadStudentMonthlyEvaluationReport(){
@@ -4707,28 +5017,13 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     status.textContent='در حال دریافت ارزشیابی‌های ثبت‌شده توسط معلم…';
     status.style.color='';
     const schoolYear=yareAttendanceSchoolStartYear(new Date());
-    const nextYear=schoolYear+1;
     const columns=yareEvaluationSubjects.map(subject=>subject.key).join(',');
     const query='?select=jalali_year,jalali_month,'+columns+',updated_at&student_id=eq.'+encodeURIComponent(studentId)+'&order=jalali_year.desc,jalali_month.asc';
     cloudFetch('/rest/v1/yare_student_monthly_evaluations'+query,{method:'GET'}).then(rows=>{
       if(!Array.isArray(rows))throw new Error('ساختار پاسخ کارنامه معتبر نیست.');
-      const recordsByMonth=new Map();
-      rows.forEach(row=>recordsByMonth.set(Number(row.jalali_year)+'-'+Number(row.jalali_month),row));
-      cards.innerHTML=yareEvaluationMonthSlots.map(slot=>{
-        const year=slot.month>=7?schoolYear:nextYear;
-        const row=recordsByMonth.get(year+'-'+slot.month)||null;
-        const subjectHtml=yareEvaluationSubjects.map(subject=>{
-          const grade=row&&yareEvaluationLongLabels[row[subject.key]]?row[subject.key]:'';
-          return '<div class="student-monthly-evaluation-subject"><b>'+escapeHtml(subject.name)+'</b>'+
-            (grade?'<strong>'+escapeHtml(grade)+'</strong><small>'+escapeHtml(yareEvaluationLongLabels[grade])+'</small>':'<strong class="not-recorded">ثبت نشده</strong>')+
-            '</div>';
-        }).join('');
-        return '<article class="student-monthly-evaluation-month"><h3>'+escapeHtml(slot.title)+'</h3>'+
-          (slot.subtitle?'<small>'+escapeHtml(slot.subtitle)+' · سال '+year.toLocaleString('fa-IR')+'</small>':'<small>سال '+year.toLocaleString('fa-IR')+'</small>')+
-          '<div class="student-monthly-evaluation-subjects">'+subjectHtml+'</div></article>';
-      }).join('');
-      status.textContent='کارنامهٔ ارزشیابی سال تحصیلی '+schoolYear.toLocaleString('fa-IR')+'–'+nextYear.toLocaleString('fa-IR')+' نمایش داده شده است. موارد «ثبت نشده» هنوز از طرف معلم وارد نشده‌اند.';
-      status.style.color='';
+      yareStudentEvaluationRows=rows;
+      yareStudentEvaluationPopulateArchive(rows,schoolYear);
+      yareStudentEvaluationRenderReport();
     }).catch(error=>{
       status.textContent='دریافت کارنامهٔ ارزشیابی ناموفق بود: '+cloudMessage(error);
       status.style.color='#a62638';
@@ -4807,11 +5102,32 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
     yareTeacherStageSyncButton();
   });
   $('studentBack')?.addEventListener('click',()=>setTimeout(yareTeacherStageSyncButton,0));
+  $('teacherEvaluationSchoolYearPicker')?.addEventListener('change',event=>{
+    const year=Number(event.target?.value);
+    if(!Number.isInteger(year))return;
+    yareTeacherEvaluationArchiveSchoolYear=year;
+    yareEvaluationRenderMonthGrid();
+  });
   $('teacherEvaluationMonthGrid')?.addEventListener('click',event=>{
     const button=event.target?.closest?.('[data-evaluation-month]');
     if(button)yareTeacherEvaluationOpenMonth(Number(button.dataset.evaluationMonth));
   });
   $('teacherEvaluationStudentSelect')?.addEventListener('change',yareTeacherEvaluationRenderFields);
+  $('teacherEvaluationMatrixMount')?.addEventListener('click',event=>{
+    const button=event.target?.closest?.('[data-evaluation-matrix-student]');
+    if(!button)return;
+    const select=$('teacherEvaluationStudentSelect');
+    if(!select)return;
+    select.value=button.dataset.evaluationMatrixStudent;
+    yareTeacherEvaluationRenderFields();
+    select.focus({preventScroll:true});
+  });
+  $('studentEvaluationSchoolYear')?.addEventListener('change',event=>{
+    const value=Number(event.target?.value);
+    if(!Number.isInteger(value))return;
+    yareStudentSelectedSchoolYear=value;
+    yareStudentEvaluationRenderReport();
+  });
   $('saveTeacherEvaluation')?.addEventListener('click',saveTeacherEvaluation);
   $('refreshStudentMonthlyEvaluations')?.addEventListener('click',loadStudentMonthlyEvaluationReport);
   yareEvaluationRenderMonthGrid();
@@ -4964,9 +5280,9 @@ if(typeof populateChapterExamSelect==='function')populateChapterExamSelect();
       cloudAssignmentScores=allAssignmentAttempts.map(attempt=>{
         const assignment=assignmentById.get(attempt.assignment_id);if(!assignment)return null;
         const subject=assignment.subject||'math';
-        const lessonIds=Array.isArray(assignment.lesson_ids)&&assignment.lesson_ids.length?assignment.lesson_ids:(assignment.chapter_ids||[1]);
+        const lessonIds=(Array.isArray(assignment.lesson_ids)&&assignment.lesson_ids.length?assignment.lesson_ids:(assignment.chapter_ids||[1])).map(Number).filter(Number.isFinite);
         const score=attempt.score,total=attempt.total_points;
-        return {...attempt,subject,lesson_id:Number(lessonIds[0]||1),source:assignment.title,question_text:'نتیجهٔ فعالیت: '+assignment.title,submitted_answer:score==null?'—':String(score)+' / '+String(total??'—'),is_correct:null,resultLabel:score==null?'تحویل نشده':('نمرهٔ '+String(score)+' از '+String(total??'—')),explanation:'نوع فعالیت: '+String(assignment.activity_type||'تمرین')+' · وضعیت: '+String(attempt.status||'—'),created_at:attempt.submitted_at||attempt.started_at||attempt.created_at};
+        return {...attempt,subject,lesson_id:lessonIds.length===1?lessonIds[0]:null,lesson_ids:lessonIds,source:assignment.title,question_text:'نتیجهٔ فعالیت: '+assignment.title,submitted_answer:score==null?'—':String(score)+' / '+String(total??'—'),is_correct:null,resultLabel:score==null?'تحویل نشده':('نمرهٔ '+String(score)+' از '+String(total??'—')),explanation:'نوع فعالیت: '+String(assignment.activity_type||'تمرین')+' · وضعیت: '+String(attempt.status||'—'),created_at:attempt.submitted_at||attempt.started_at||attempt.created_at};
       }).filter(Boolean);
       cloudTeacherAttempts=allAttempts;cloudStudentProfiles=allProfiles;cloudSubjectProgress=allSubjectProgress;
       populateLessonFilter('reportSubjectFilter','reportLessonFilter');populateLessonFilter('gradeSubjectFilter','gradeLessonFilter');renderTeacherReport();renderTeacherOverviewPapers();renderTeacherSubjectPracticeReport();renderTeacherGradebook();
@@ -5083,7 +5399,7 @@ function filteredReportRows(){
  let rows=getCourseReportRows();
  const subject=$('reportSubjectFilter')?.value||'all',lesson=$('reportLessonFilter')?.value||'all';
  if(subject!=='all')rows=rows.filter(r=>r.subject===subject);
- if(lesson!=='all')rows=rows.filter(r=>Number(r.lesson_id)===Number(lesson));
+ if(lesson!=='all')rows=rows.filter(r=>Number(r.lesson_id)===Number(lesson)||(Array.isArray(r.lesson_ids)&&r.lesson_ids.includes(Number(lesson))));
  const range=$('reportDateRange')?.value||'تمام مدت';const days=range==='۷ روز اخیر'?7:range==='۳۰ روز اخیر'?30:0;
  if(days){const cutoff=Date.now()-days*86400000;rows=rows.filter(r=>{const timestamp=Date.parse(r.created_at);return Number.isFinite(timestamp)&&timestamp>=cutoff})}
  return rows;
@@ -5091,10 +5407,10 @@ function filteredReportRows(){
 function renderTeacherReport(){
  const tab=$('tab-reports');if(!tab)return;let status=$('teacherReportStatus');if(!status){status=document.createElement('div');status.id='teacherReportStatus';status.className='notice';tab.prepend(status)}
  const nameById=new Map(cloudStudentProfiles.map(p=>[p.id,p.display_name||p.id]));const rows=filteredReportRows();
- status.textContent=rows.length.toLocaleString('fa-IR')+' پاسخ از کتاب/درس انتخاب‌شده؛ گزارش‌های ریاضی و درس‌های دیگر در این جدول یکپارچه شده‌اند.';
+ status.textContent=rows.length.toLocaleString('fa-IR')+' رکورد از کتاب/درس انتخاب‌شده؛ پاسخ‌ها، نمرهٔ تکلیف و فعالیت‌ها در این جدول یکپارچه شده‌اند.';
  let panel=$('cloudTeacherReportTable');if(!panel){panel=document.createElement('div');panel.id='cloudTeacherReportTable';panel.className='item';tab.appendChild(panel)}
  if(!rows.length){panel.textContent='هنوز پاسخی برای این کتاب و درس ثبت نشده است.';renderClassTopicAnalytics(rows);renderClassSummaryMetrics(rows);renderTeacherGradebook();return}
- const body=rows.slice(0,500).map(r=>'<tr><td>'+escapeHtml(nameById.get(r.student_id)||r.student_id)+'</td><td>'+escapeHtml(courseName(r.subject))+'</td><td>'+escapeHtml(courseLessonTitle(r.subject,r.lesson_id))+'</td><td>'+escapeHtml(r.source||'تمرین')+'</td><td>'+escapeHtml(r.question_text||'—')+'</td><td>'+escapeHtml(typeof r.submitted_answer==='object'?JSON.stringify(r.submitted_answer):String(r.submitted_answer??'—'))+'</td><td>'+(r.resultLabel|| (r.is_correct===true?'درست':r.is_correct===false?'نیاز به تمرین':'—'))+'</td><td>'+escapeHtml(r.explanation||'—')+'</td><td>'+escapeHtml(r.created_at?new Date(r.created_at).toLocaleString('fa-IR'):'—')+'</td></tr>').join('');
+ const body=rows.slice(0,500).map(r=>{const lessonLabel=Array.isArray(r.lesson_ids)&&r.lesson_ids.length>1?r.lesson_ids.map(id=>courseLessonTitle(r.subject,id)).join('، '):r.lesson_id?courseLessonTitle(r.subject,r.lesson_id):'—';return '<tr><td>'+escapeHtml(nameById.get(r.student_id)||r.student_id)+'</td><td>'+escapeHtml(courseName(r.subject))+'</td><td>'+escapeHtml(lessonLabel)+'</td><td>'+escapeHtml(r.source||'تمرین')+'</td><td>'+escapeHtml(r.question_text||'—')+'</td><td>'+escapeHtml(typeof r.submitted_answer==='object'?JSON.stringify(r.submitted_answer):String(r.submitted_answer??'—'))+'</td><td>'+(r.resultLabel|| (r.is_correct===true?'درست':r.is_correct===false?'نیاز به تمرین':'—'))+'</td><td>'+escapeHtml(r.explanation||'—')+'</td><td>'+escapeHtml(r.created_at?new Date(r.created_at).toLocaleString('fa-IR'):'—')+'</td></tr>'}).join('');
  panel.innerHTML='<div style="overflow-x:auto"><table class="math-matrix" style="min-width:1000px"><thead><tr><th>دانش‌آموز</th><th>کتاب</th><th>درس</th><th>فعالیت</th><th>سؤال</th><th>پاسخ</th><th>نتیجه</th><th>بازخورد/تحلیل</th><th>زمان</th></tr></thead><tbody>'+body+'</tbody></table></div><p class="muted">نمایش '+fa(Math.min(rows.length,500))+' ردیف از '+fa(rows.length)+'.</p>';
  renderClassTopicAnalytics(rows);renderClassSummaryMetrics(rows);renderTeacherGradebook();
 }
@@ -5108,6 +5424,7 @@ function renderTeacherReport(){
     const rangeDays=selectedRange==='۷ روز اخیر'?7:selectedRange==='۳۰ روز اخیر'?30:0;
     const cutoff=rangeDays?Date.now()-rangeDays*86400000:0;
     const rows=[...cloudSubjectProgress].filter(r=>{
+      if(r.activity_type==='lesson-view')return false;
       const subject=r.subject||'persian';
       if(selectedSubject!=='all'&&subject!==selectedSubject)return false;
       if(selectedLesson!=='all'&&Number(r.lesson_id)!==Number(selectedLesson))return false;
@@ -5144,9 +5461,14 @@ function renderTeacherReport(){
   const reportButton=$('exportReportCsv');if(reportButton)reportButton.onclick=()=>{
     if(!cloudSession||cloudSession.role!=='teacher'){alert('ابتدا با حساب معلم وارد شو.');return}
     const rows=filteredReportRows();const names=new Map(cloudStudentProfiles.map(p=>[p.id,p.display_name||p.id]));
-    const head=['student_name','student_id','source','chapter_id','question','submitted_answer','is_correct','created_at'];
-    const lines=[head.map(csvSafe).join(',')];rows.forEach(r=>lines.push([names.get(r.student_id)||r.student_id,r.student_id,r.source,r.chapter_id,r.question_text,JSON.stringify(r.submitted_answer??''),r.is_correct?'true':'false',r.created_at].map(csvSafe).join(',')));
-    const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='yare-math-online-report.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const head=['student_name','student_id','record_type','subject','lesson_id','lesson_ids','source','score','total_points','question','submitted_answer','correct_answer','is_correct','explanation','created_at'];
+    const lines=[head.map(csvSafe).join(',')];rows.forEach(r=>{
+      const recordType=r.total_points!=null||r.score!=null?'assignment_score':r.subject==='math'?'math_answer':'subject_practice';
+      const correctAnswer=r.metadata?.correct_text??r.correct_answer??'';
+      const submitted=typeof r.submitted_answer==='object'&&r.submitted_answer!==null?JSON.stringify(r.submitted_answer):r.submitted_answer??'';
+      lines.push([names.get(r.student_id)||r.student_id, r.student_id,recordType,r.subject||'',r.lesson_id??r.chapter_id??'',Array.isArray(r.lesson_ids)?r.lesson_ids.join('|'):'',r.source||'',r.score??'',r.total_points??'',r.question_text||'',submitted,correctAnswer,typeof r.is_correct==='boolean'?(r.is_correct?'true':'false'):'',r.explanation||'',r.created_at||''].map(csvSafe).join(','));
+    });
+    const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='yare-course-report.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     if($('teacherReportStatus'))$('teacherReportStatus').textContent=`خروجی CSV با ${rows.length} ردیف واقعی ساخته شد.`;
   };
   $('reportChapterFilter')?.addEventListener('change',renderTeacherReport);
@@ -5182,7 +5504,7 @@ function renderCloudQuestionList(){
  const rows=cloudBankRows.filter(q=>normSubject(q.subject)===subject&&Number(q.lesson_id??q.chapter_id??q.lesson??q.chapter)===lesson&&(!query||normalizeAnswer((q.prompt||q.question||'')+' '+(q.skill||'')).includes(query)));
  const sourceCount=['science','social','gifts'].includes(subject)?sourceQuestionBankRows(subject,lesson).length:0;
  $('teacherBankCounts').textContent=courseName(subject)+' · '+courseLessonTitle(subject,lesson)+' · '+fa(rows.length)+' سؤال آنلاین در بانک معلم'+(sourceCount?'؛ '+fa(sourceCount)+' پرسش‌وپاسخ منبع برای تمرین و آزمون':'')+'.';
- $('teacherQuestionList').innerHTML=rows.map((q,i)=>'<div class="teacher-question-row"><div><b>'+fa(i+1)+'. '+escapeHtml(q.prompt)+'</b><small>'+escapeHtml(q.skill||'بدون مبحث')+' · '+({mc:'چهارگزینه‌ای',input:'پاسخ کوتاه',tf:'درست/نادرست',multi:'چهارگزینه‌ای'})[q.question_type]+' · '+({easy:'آسان',medium:'متوسط',hard:'سخت'})[q.difficulty]+'</small></div>'+((!q.class_id||q.class_id===cloudSession.profile?.class_id)?'<button class="outline" type="button" data-edit-cloud-question="'+q.id+'">✏️ ویرایش</button>':'<button class="outline" type="button" disabled title="این سؤال متعلق به کلاس دیگری است.">🔒 کلاس دیگر</button>')+'</div>').join('')||'<p class="muted">در این کتاب و درس سؤالی پیدا نشد.</p>';
+ $('teacherQuestionList').innerHTML=rows.map((q,i)=>'<div class="teacher-question-row"><div><b>'+fa(i+1)+'. '+escapeHtml(q.prompt)+'</b><small>'+escapeHtml(q.skill||'بدون مبحث')+' · '+(({mc:'چهارگزینه‌ای',blank_mc:'جای‌خالی چهارگزینه‌ای',matching:'جورکردنی',input:'پاسخ کوتاه',tf:'درست/نادرست',multi:'چهارگزینه‌ای'})[q.question_type]||'نوع سؤال نامشخص')+' · '+(({easy:'آسان',medium:'متوسط',hard:'سخت'})[q.difficulty]||'سطح نامشخص')+'</small></div>'+((!q.class_id||q.class_id===cloudSession.profile?.class_id)?'<button class="outline" type="button" data-edit-cloud-question="'+q.id+'">✏️ ویرایش</button>':'<button class="outline" type="button" disabled title="این سؤال متعلق به کلاس دیگری است.">🔒 کلاس دیگر</button>')+'</div>').join('')||'<p class="muted">در این کتاب و درس سؤالی پیدا نشد.</p>';
 }
 $('teacherBankChapter').innerHTML=chapters.filter(c=>c.id<=7).map(c=>'<option value="'+c.id+'">فصل '+fa(c.id)+': '+escapeHtml(c.title)+'</option>').join('');
 $('teacherBankSubject').onchange=()=>{populateTeacherBankLessons();renderCloudQuestionList()};
@@ -6077,10 +6399,12 @@ loadExpandedPersianVocabulary();
       const key=rowToSubjectProgressKey(row);
       const remoteAt=Date.parse(row.updated_at)||0;remoteTimeByKey.set(key,remoteAt);
       const old=progress[key],oldAt=Date.parse(old?.updatedAt||'')||0;
+      const matchingSelected=Array.isArray(row.metadata?.matching_selected)?row.metadata.matching_selected:null;
+      const matchingAnswer=Array.isArray(row.metadata?.matching_answer)?row.metadata.matching_answer:null;
       if(!old||remoteAt>=oldAt)progress[key]={
         correct:row.is_correct===true,
-        selected:row.selected_answer,
-        answer:row.correct_answer,
+        selected:matchingSelected||row.selected_answer,
+        answer:matchingAnswer||row.correct_answer,
         attemptCount:row.attempt_count||1,
         updatedAt:row.updated_at,
         activityType:row.activity_type,
@@ -6095,7 +6419,9 @@ loadExpandedPersianVocabulary();
     }
     // Upload newer local results or old local-only results so changing devices won't drop progress.
     for(const [key,rec] of Object.entries(progress)){
-      if(!rec||typeof rec!=='object'||!Number.isInteger(Number(rec.selected))||!Number.isInteger(Number(rec.answer)))continue;
+      const matchingRecord=Array.isArray(rec?.selected)&&Array.isArray(rec?.answer)&&rec.selected.length===4&&rec.answer.length===4&&rec.selected.every(Number.isInteger)&&rec.answer.every(Number.isInteger);
+      const scalarRecord=rec?.selected!=null&&rec?.answer!=null&&Number.isInteger(Number(rec.selected))&&Number.isInteger(Number(rec.answer));
+      if(!rec||typeof rec!=='object'||(!scalarRecord&&!matchingRecord))continue;
       let subject='',lessonId=0,activityKey='',activityType=rec.activityType||'practice';
       let match=key.match(/^(science|social|gifts)-(\d+)$/);
       if(match){subject=match[1];lessonId=Number(match[2]);activityKey='lesson-check';}
@@ -6109,9 +6435,9 @@ loadExpandedPersianVocabulary();
       try{
         await saveSubjectPracticeProgress({
           subject,lesson_id:lessonId,activity_key:activityKey,activity_type:activityType,
-          selected_answer:Number(rec.selected),correct_answer:Number(rec.answer),is_correct:rec.correct===true,
+          selected_answer:matchingRecord?null:Number(rec.selected),correct_answer:matchingRecord?null:Number(rec.answer),is_correct:rec.correct===true,
           attempt_count:rec.attemptCount||1,question_text:rec.questionText||'',
-          explanation:rec.lastExplanation||'',metadata:{selected_text:rec.selectedText||'',correct_text:rec.correctText||''},
+          explanation:rec.lastExplanation||'',metadata:{selected_text:rec.selectedText||'',correct_text:rec.correctText||'',...(matchingRecord?{matching_selected:rec.selected,matching_answer:rec.answer}:{})},
           updated_at:rec.updatedAt||new Date().toISOString()
         });
       }catch(error){console.warn('Could not migrate local subject progress to Supabase',error)}
@@ -6144,7 +6470,7 @@ loadExpandedPersianVocabulary();
         description:s.id==='persian'?'درس‌های فارسی، واژه‌آموزی و دانش زبانی بر پایهٔ فایل‌های معلم':
           s.id==='dictation'?'تمرین املای واژه‌های هر درس بر پایهٔ فهرست املای بررسی‌شده':
           s.id==='science'?'آموزش و تمرین علوم تجربی':
-          s.id==='social'?'مفاهیم و تمرین مطالعات اجتماعی':'آموزش و تمرین هدیه‌های آسمانی',
+          s.id==='social'?'مفاهیم و تمرین مطالعات اجتماعی':s.id==='quran'?'آموزش و تمرین قرآن':'آموزش و تمرین هدیه‌های آسمانی',
         count:fa(courseLessonCatalog(s.id).length)+' مبحث'
       }))
     ];
@@ -6485,7 +6811,8 @@ function renderOtherSubjectActivity(mode){
  function correct(q,value){return q.type==='matching'?Array.isArray(value)&&value.length===4&&value.every((n,j)=>n===q.answer[j]):value===Number(q.answer)}
  function answerMarkup(q){
   if(q.type==='matching')return '<p><b>جفت‌های صحیح:</b></p>'+q.pairs.map((left,j)=>'<p>'+escapeForHtmlText(left)+' ↔ '+escapeForHtmlText(q.options[q.answer[j]])+'</p>').join('');
-  return q.sourceAnswer?'<p><b>پاسخ دفتر:</b> '+escapeForHtmlText(q.sourceAnswer)+'</p>':'<p><b>پاسخ صحیح:</b> '+escapeForHtmlText(q.options[q.answer])+'</p><p><b>تحلیل اختصاصی:</b> '+escapeForHtmlText(q.analysis||'پاسخ را با مفهوم درس مقایسه کن.')+'</p>';
+  if(q.sourceAnswer)return '<p><b>پاسخ دفتر:</b> '+escapeForHtmlText(q.sourceAnswer)+'</p><p><b>تحلیل اختصاصی:</b> '+escapeForHtmlText(q.analysis||'پاسخ را با مفهوم درس مقایسه کن.')+'</p>';
+  return '<p><b>پاسخ صحیح:</b> '+escapeForHtmlText(q.options[q.answer])+'</p><p><b>تحلیل اختصاصی:</b> '+escapeForHtmlText(q.analysis||'پاسخ را با مفهوم درس مقایسه کن.')+'</p>';
  }
  function mark(q,card,value,ok){
   if(q.type==='matching'){
@@ -6517,6 +6844,9 @@ function renderOtherSubjectActivity(mode){
   });
  }else{
   $('submitOtherSubjectExam').onclick=async()=>{
+   const submitButton=$('submitOtherSubjectExam');
+   if(!submitButton||submitButton.disabled)return;
+   submitButton.disabled=true;
    let score=0,answeredCount=0;
    for(let i=0;i<pool.length;i++){
     const q=pool[i],card=box.querySelector('[data-other-activity-card="'+i+'"]'),value=pickedAnswer(q,card),hasAnswer=answered(q,value),ok=hasAnswer&&correct(q,value);
@@ -8299,7 +8629,8 @@ const persianBookPageMap={
 
   function normalizePrintableQuestion(q,subject,lessonId,lessonTitle){
     const type=String(q.question_type||q.type||q.kind||'mc');
-    const options=Array.isArray(q.options)?q.options.map(x=>String(x??'')):[];
+    const sourceOptions=Array.isArray(q.options)?q.options:(Array.isArray(q.opts)?q.opts:[]);
+    const options=sourceOptions.map(x=>String(x??''));
     return {subject,lessonId:Number(lessonId),lessonTitle:String(lessonTitle||''),type,prompt:String(q.prompt||q.q||q.question||q.question_text||''),options,answer:q.answer,accepted:q.accepted,answerKey:q.answer_key||null,explanation:String(q.explanation||q.analysis||q.why||''),difficulty:String(q.difficulty||'medium'),skill:String(q.skill||q.kind||''),id:q.id||null,fromCloud:!!q.fromCloud,pairs:q.pairs};
   }
   function getPrintableStaticPool(subjectId,lessonIds){
@@ -8819,7 +9150,7 @@ if('serviceWorker' in navigator){
     try{
       yareSwRegistration=yareSwRegistration||await navigator.serviceWorker.getRegistration('./').catch(()=>null);
       if(!yareSwRegistration){
-        yareSwRegistration=await navigator.serviceWorker.register('./sw.js?v=20261027-offline-v119',{updateViaCache:'none'});
+        yareSwRegistration=await navigator.serviceWorker.register('./sw.js?v=20261202-v123',{updateViaCache:'none'});
       }else{
         await yareSwRegistration.update();
       }
@@ -9806,5 +10137,6 @@ function paintMathQuestionVisual(q,target){
 })();
 
 </script>
-<script src="./offline.js?v=20261026-offline-v4"></script>
+<script src="./ui-enhancements.js?v=20261202-ui-v1"></script>
+<script src="./offline.js?v=20261202-offline-v11"></script>
 </body></html>

@@ -4,10 +4,40 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'offline.js'
+      - 'ui-enhancements.js'
       - 'sw.js'
+      - 'manifest.webmanifest'
       - 'assets/source-question-banks.json.gz.b64'
       - 'assets/persian-vocabulary.json.gz.b64'
       - 'assets/book-pages/**'
+      - 'assets/books/**'
+      - 'assets/math-fourth.pdf'
+      - 'icons/app-icon-2.png'
+      - 'icons/app-icon-192.png'
+      - 'icons/app-icon-512.png'
+      - 'proxy/**'
+      - 'supabase/migrations/**'
+      - 'tests/**'
+      - '.github/workflows/question-regression.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'offline.js'
+      - 'ui-enhancements.js'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'assets/source-question-banks.json.gz.b64'
+      - 'assets/persian-vocabulary.json.gz.b64'
+      - 'assets/book-pages/**'
+      - 'assets/books/**'
+      - 'assets/math-fourth.pdf'
+      - 'icons/app-icon-2.png'
+      - 'icons/app-icon-192.png'
+      - 'icons/app-icon-512.png'
+      - 'proxy/**'
+      - 'supabase/migrations/**'
       - 'tests/**'
       - '.github/workflows/question-regression.yml'
   workflow_dispatch:
@@ -29,6 +59,7 @@ jobs:
           node --check offline.js
           node --check sw.js
           node tests/quiz-regression.mjs
+          node --test tests/proxy-hardening.test.mjs
       - name: Install Playwright
         run: |
           mkdir -p "$RUNNER_TEMP/quiz-test"
